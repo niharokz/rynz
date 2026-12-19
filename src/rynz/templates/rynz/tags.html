@@ -1,0 +1,5 @@
+{# rynz/tags.html — a page's tags as links #}
+{% set shown = page.tags | reject("in", config.tags.exclude) | list %}
+{% if shown %}
+<p>{% for tag in shown %}{% if config.tags.enabled %}<a href="{{ site.tag_url(tag) }}">#{{ tag }}</a>{% else %}#{{ tag }}{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</p>
+{% endif %}

@@ -1,0 +1,34 @@
+# {{ site.name }}
+
+> {{ site.description }}
+{% if config.llms.note %}
+
+{{ config.llms.note }}
+{% endif %}
+{% if about %}
+
+## About
+
+{% for page in about %}
+- [{{ page.title }}]({{ page.permalink }}){% if page.description %}: {{ page.description }}{% endif %}
+
+{% endfor %}
+{% endif %}
+
+## Posts
+
+{% for post in posts %}
+- [{{ post.title }}]({{ post.permalink }}){% if post.description %}: {{ post.description }}{% endif %}
+
+{% endfor %}
+{% if config.llms.full or config.feeds.rss.enabled %}
+
+## Optional
+
+{% if config.llms.full %}
+- [All posts in full]({{ site.url }}/llms-full.txt)
+{% endif %}
+{% if config.feeds.rss.enabled %}
+- [RSS feed]({{ site.url }}/{{ config.feeds.rss.output }})
+{% endif %}
+{% endif %}

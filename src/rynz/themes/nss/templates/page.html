@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+<article>
+<h1>{{ page.title }}</h1>
+{% if page.last_updated or page.draft %}
+{% include "rynz/meta.html" %}
+{% endif %}
+{% include "rynz/toc.html" %}
+{{ content }}
+{% if page.data is iterable and page.data is not string and page.data is not mapping %}
+<ul>
+{% for item in page.data %}
+<li>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}<strong>{{ item.title }}</strong>{% endif %}{% if item.description %} {{ item.description }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</article>
+</main>
+{% endblock %}

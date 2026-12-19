@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlighting code without classes or JavaScript</title>
+<meta name="description" content="How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.">
+<meta name="author" content="Ada Example">
+<link rel="canonical" href="https://example.blog/second-post">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f8" media="(prefers-color-scheme: light)">
+<meta property="og:site_name" content="An example blog built with rynz">
+<meta property="og:locale" content="en">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Highlighting code without classes or JavaScript">
+<meta property="og:description" content="How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.">
+<meta property="og:url" content="https://example.blog/second-post">
+<meta property="og:image" content="https://example.blog/logo.png">
+<meta property="og:image:alt" content="Highlighting code without classes or JavaScript">
+<meta property="article:published_time" content="2025-03-05">
+<meta property="article:modified_time" content="2025-03-05">
+<meta property="article:tag" content="code">
+<meta property="article:tag" content="meta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Highlighting code without classes or JavaScript">
+<meta name="twitter:description" content="How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.">
+<meta name="twitter:image" content="https://example.blog/logo.png">
+<meta name="generator" content="rynz 2.1.0">
+<link rel="alternate" type="application/rss+xml" title="An example blog built with rynz" href="/rss.xml">
+<link rel="alternate" type="application/atom+xml" title="An example blog built with rynz" href="/atom.xml">
+<link rel="alternate" type="application/feed+json" title="An example blog built with rynz" href="/feed.json">
+<link rel="stylesheet" href="/nss.HASH.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Highlighting code without classes or JavaScript","description":"How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.","url":"https://example.blog/second-post","mainEntityOfPage":"https://example.blog/second-post","inLanguage":"en","author":{"@id":"https://example.blog/#person"},"publisher":{"@id":"https://example.blog/#person"},"isPartOf":{"@id":"https://example.blog/#website"},"wordCount":25,"datePublished":"2025-03-05","dateModified":"2025-03-05","keywords":"code, meta","image":"https://example.blog/logo.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://example.blog/"},{"@type":"ListItem","position":2,"name":"Every note on example.blog, by year","item":"https://example.blog/notes"},{"@type":"ListItem","position":3,"name":"Highlighting code without classes or JavaScript","item":"https://example.blog/second-post"}]},{"@type":"Person","@id":"https://example.blog/#person","name":"Ada Example","url":"https://example.blog/about","email":"mailto:ada@example.blog","image":"https://example.blog/logo.png","sameAs":["https://gitlab.com/example"]}]}</script>
+</head>
+<body>
+<header>
+<h1><a href="/">example.blog</a></h1>
+<nav aria-label="Main">
+<a href="/notes">notes</a>
+<a href="/tags">tags</a>
+<a href="/about">about</a>
+</nav>
+</header>
+<main>
+<article>
+<h1>Highlighting code without classes or JavaScript</h1>
+<p><small>
+Updated <time datetime="2025-03-05">05 Mar 2025</time> · 1 min read · <a href="/tags/code">#code</a> · <a href="/tags/meta">#meta</a></small></p>
+<details open>
+<summary>Series: Getting started (2 of 2)</summary>
+<ol>
+<li><a href="/first-post">The first post on this example blog, about writing</a></li>
+<li><strong>Highlighting code without classes or JavaScript</strong></li>
+</ol>
+</details>
+<details>
+<summary>On this page</summary>
+<ul>
+  <li><a href="#one">One</a></li>
+  <li><a href="#two">Two</a></li>
+  <li><a href="#three">Three</a></li>
+  <li><a href="#four">Four</a></li>
+</ul>
+</details>
+<p>Some code:</p>
+
+<pre><code data-lang="python"><b>def</b> <strong>add</strong>(a: <em>int</em>, b: <em>int</em>) -&gt; <em>int</em>:
+    <b>return</b> a + b  <i># simple</i></code></pre>
+
+<pre><code data-lang="bash"><em>echo</em> <samp>"$HOME"</samp> <em>--verbose</em></code></pre>
+
+<h2 id="one">One <a href="#one" aria-label="Link to this section">#</a></h2>
+
+<h2 id="two">Two <a href="#two" aria-label="Link to this section">#</a></h2>
+
+<h2 id="three">Three <a href="#three" aria-label="Link to this section">#</a></h2>
+
+<h2 id="four">Four <a href="#four" aria-label="Link to this section">#</a></h2>
+
+<figure>
+<picture><source type="image/webp" srcset="/img/square-64.webp 64w" sizes="(min-width: 46rem) 46rem, 100vw"><img src="/img/square.png" alt="A tiny square" width="64" height="64" decoding="async"></picture>
+<figcaption>A caption under the picture</figcaption>
+</figure>
+
+<p>Back to <a href="/first-post#a-list">the first post</a>.</p>
+
+<nav aria-label="Older and newer posts">
+<a href="/first-post" rel="prev"><small>← older</small> The first post on this example blog, about writing</a></nav>
+<section aria-label="Related posts">
+<h2>Related</h2>
+<ul>
+<li><a href="/first-post">The first post on this example blog, about writing</a></li>
+</ul>
+</section>
+</article>
+</main>
+<footer>
+<nav aria-label="Footer">
+<a href="/rss.xml">feed</a>
+</nav>
+
+</footer>
+</body>
+</html>

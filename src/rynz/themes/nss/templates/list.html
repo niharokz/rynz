@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+<hgroup>
+<h1>{{ list.title }}</h1>
+{% if list.description %}
+<p>{{ list.description }}</p>
+{% endif %}
+</hgroup>
+<section>
+{% if list.kind == "tags" %}
+<ul>
+{% for tag, count, url in list.tags %}
+<li><a href="{{ url }}">#{{ tag }}</a> <small>{{ count }}</small></li>
+{% endfor %}
+</ul>
+{% else %}
+{% for year, posts in list.groups %}
+<h2>{{ year }}</h2>
+<ul>
+{% for post in posts %}
+{% set when = post.created if config.dates.show == "created" else post.last_updated %}
+<li><time datetime="{{ when | iso }}">{{ when | date }}</time> <a href="{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% endif %}
+</section>
+{% if theme.search and list.kind == "archive" %}
+{% include "rynz/search.html" %}
+{% endif %}
+</main>
+{% endblock %}

@@ -1,23 +1,24 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
 
 [project]
 name = "rynz"
 dynamic = ["version"]
-description = "A small static site generator: Markdown in, plain HTML out, no JavaScript."
+description = "A static site generator for plain, fast websites: Markdown in, class-free HTML out, no JavaScript."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Nihar", email = "hi@nihars.com" }]
-keywords = ["static site generator", "markdown", "jinja2", "blog", "no-javascript"]
+authors = [{ name = "Nihar Samantaray", email = "hi@nihars.com" }]
+keywords = ["static site generator", "markdown", "jinja2", "blog", "no-javascript", "classless", "gemini"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -25,20 +26,21 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP :: Site Management",
     "Topic :: Text Processing :: Markup :: Markdown",
+    "Typing :: Typed",
 ]
 dependencies = [
     "markdown2>=2.5",
     "Jinja2>=3.1",
     "PyYAML>=6.0",
-    "rich>=13",
-    "Pygments>=2.17",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "build", "twine"]
+images = ["Pillow>=10.1"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-PyYAML", "build", "twine", "Pillow>=10.1"]
 
 [project.urls]
 Homepage = "https://rynz.de"
+Documentation = "https://rynz.de"
 Source = "https://gitlab.com/niharokz/rynz"
 Issues = "https://gitlab.com/niharokz/rynz/-/issues"
 Changelog = "https://gitlab.com/niharokz/rynz/-/blob/master/CHANGELOG.md"
@@ -46,17 +48,38 @@ Changelog = "https://gitlab.com/niharokz/rynz/-/blob/master/CHANGELOG.md"
 [project.scripts]
 rynz = "rynz.cli:main"
 
-[tool.setuptools]
-include-package-data = true
+[tool.hatch.version]
+path = "src/rynz/__init__.py"
 
-[tool.setuptools.dynamic]
-version = { attr = "rynz.__version__" }
+[tool.hatch.build.targets.wheel]
+packages = ["src/rynz"]
 
-[tool.setuptools.packages.find]
-include = ["rynz*"]
-
-[tool.setuptools.package-data]
-rynz = ["themes/**/*", "scaffold/**/*", "scaffold/project/gitignore", "ci/*"]
+[tool.hatch.build.targets.sdist]
+include = ["src/rynz", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "RUF012"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/rynz"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["markdown2", "PIL", "PIL.*", "numpy", "numpy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

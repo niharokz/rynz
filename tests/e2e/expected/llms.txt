@@ -1,0 +1,18 @@
+# An example blog built with rynz
+
+> A small example blog that shows what rynz builds out of plain Markdown files, with class-free HTML, feeds and no JavaScript.
+
+## About
+
+- [About Ada and this example blog built with rynz](https://example.blog/about): Who writes example.blog and why it exists. This is a page, not a post, so it is not dated in the feed and not listed in the archive.
+
+## Posts
+
+- [Highlighting code without classes or JavaScript](https://example.blog/second-post): How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.
+- [The first post on this example blog, about writing](https://example.blog/first-post): The very first post on example.blog. It shows a heading, a list, a link to another note and a callout box written in plain Markdown.
+- [A pinned post that stays at the top of the home page](https://example.blog/third-post): This post is pinned, so the home page shows it first even though it is older than the others. Pinning is one frontmatter field.
+
+## Optional
+
+- [All posts in full](https://example.blog/llms-full.txt)
+- [RSS feed](https://example.blog/rss.xml)

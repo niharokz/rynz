@@ -1,28 +1,108 @@
-stages:
-  - test
-  - release
+# rynz CI: lint → test → docs → build → publish.
+# Publishing runs only for version tags and uses PyPI Trusted Publishing (see RELEASING.md); no token is stored.
 
-.test:
-  stage: test
+stages:
+  - lint
+  - test
+  - docs
+  - build
+  - publish
+
+default:
+  image: python:3.13
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  GIT_DEPTH: "0"
+
+cache:
+  paths:
+    - .cache/pip
+
+lint:
+  stage: lint
   script:
     - pip install --quiet -e ".[dev]"
-    - pytest -q
+    - ruff check src tests
+    - mypy
 
 test:
-  extends: .test
+  stage: test
   image: python:${PYTHON}
   parallel:
     matrix:
       - PYTHON: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+  script:
+    - pip install --quiet -e ".[dev]"
+    - pytest
 
-release:
-  stage: release
-  image: python:3.13
+docs:
+  stage: docs
+  script:
+    - pip install --quiet -e ".[images]"
+    - python scripts/gen_docs.py
+    - rynz -C docs build --check --strict
+  artifacts:
+    paths:
+      - docs/public
+    expire_in: 1 week
+
+build:
+  stage: build
   script:
     - pip install --quiet build twine
     - python -m build
     - twine check dist/*
-    - twine upload --skip-existing -u __token__ -p "$PYPI_TOKEN" dist/*
+    - python -m venv /tmp/smoke
+    - /tmp/smoke/bin/pip install --quiet dist/*.whl
+    - /tmp/smoke/bin/rynz --version
+    - /tmp/smoke/bin/rynz new /tmp/smoke-site
+    - /tmp/smoke/bin/rynz -C /tmp/smoke-site build --check
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# rynz.de: the docs site, deployed from the default branch with GitLab Pages
+pages:
+  stage: publish
+  needs: [docs]
+  script:
+    - mv docs/public public
+  artifacts:
+    paths:
+      - public
   rules:
-    - if: $CI_COMMIT_BRANCH == "master"
-  environment: production
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+publish:
+  stage: publish
+  needs: [build]
+  environment: pypi
+  id_tokens:
+    PYPI_ID_TOKEN:
+      aud: pypi
+  script:
+    - pip install --quiet twine
+    - python scripts/ci_check_tag.py "$CI_COMMIT_TAG"
+    - export TWINE_USERNAME=__token__
+    - export TWINE_PASSWORD="$(python scripts/ci_mint_token.py https://pypi.org)"
+    - twine upload dist/*
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+
+publish-test:
+  stage: publish
+  needs: [build]
+  environment: testpypi
+  id_tokens:
+    PYPI_ID_TOKEN:
+      aud: testpypi
+  script:
+    - pip install --quiet twine
+    - python scripts/ci_check_tag.py "$CI_COMMIT_TAG"
+    - export TWINE_USERNAME=__token__
+    - export TWINE_PASSWORD="$(python scripts/ci_mint_token.py https://test.pypi.org)"
+    - twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+(rc|a|b)\d+$/

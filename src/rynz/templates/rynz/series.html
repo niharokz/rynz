@@ -1,0 +1,11 @@
+{# rynz/series.html — the posts of this post's series, in order #}
+{% if page.series %}
+<details open>
+<summary>Series: {{ page.series.name }} ({{ page.series.index + 1 }} of {{ page.series.items | length }})</summary>
+<ol>
+{% for post in page.series.items %}
+<li>{% if post is sameas page %}<strong>{{ post.title }}</strong>{% else %}<a href="{{ post.url }}">{{ post.title }}</a>{% endif %}</li>
+{% endfor %}
+</ol>
+</details>
+{% endif %}

@@ -1,3 +1,5 @@
+"""Shared fixtures: a tiny site written into a temp folder, and the example blog."""
+
 from __future__ import annotations
 
 import shutil
@@ -5,45 +7,53 @@ import textwrap
 from pathlib import Path
 
 import pytest
-import yaml
 
-FIXTURES = Path(__file__).parent / "fixtures"
-
-
-def write_site(root: Path, config: dict | None = None, files: dict[str, str] | None = None) -> Path:
-    """Create a minimal site: config.yml plus the given files (paths relative to root)."""
-    cfg = {"title": "Test site", "url": "https://test.example", "theme": "default"}
-    cfg.update(config or {})
-    root.mkdir(parents=True, exist_ok=True)
-    (root / "config.yml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
-    (root / "content").mkdir(exist_ok=True)
-    for rel, text in (files or {}).items():
-        path = root / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if isinstance(text, bytes):
-            path.write_bytes(text)
-        else:
-            path.write_text(textwrap.dedent(text).lstrip("\n"), encoding="utf-8")
-    return root
+ROOT = Path(__file__).resolve().parent.parent
+EXAMPLE = ROOT / "examples" / "blog"
 
 
-def post(title: str, date: str = "2026-01-01", tags: str = "[note]", body: str = "Hello.", **extra) -> str:
-    lines = ["---", f'title: "{title}"', f"date: {date}", f"tags: {tags}"]
-    lines += [f"{k}: {v}" for k, v in extra.items()]
-    lines += ["---", "", body, ""]
-    return "\n".join(lines)
+def write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(textwrap.dedent(text).lstrip("\n"), encoding="utf-8")
+    return path
 
 
 @pytest.fixture
-def site(tmp_path: Path):
-    def make(config: dict | None = None, files: dict[str, str] | None = None) -> Path:
-        return write_site(tmp_path / "site", config, files)
+def site(tmp_path: Path) -> Path:
+    """A minimal valid site: rynz.yml, one post, one page."""
+    write(tmp_path / "rynz.yml", """
+        site:
+          title: test.site
+          url: https://test.site
+          description: A test site.
+        dates:
+          source: frontmatter
+    """)
+    write(tmp_path / "content" / "note" / "hello.md", """
+        ---
+        title: Hello there
+        description: First post.
+        type: post
+        tags: [a, b]
+        created: 2025-01-02
+        ---
 
-    return make
+        Hello **world**.
+    """)
+    write(tmp_path / "content" / "note" / "about.md", """
+        ---
+        title: About
+        updated: 2025-01-01
+        ---
+
+        About page.
+    """)
+    return tmp_path
 
 
 @pytest.fixture
-def legacy_site(tmp_path: Path) -> Path:
-    target = tmp_path / "legacy"
-    shutil.copytree(FIXTURES / "legacy_site", target)
+def example(tmp_path: Path) -> Path:
+    """A copy of examples/blog, safe to build into."""
+    target = tmp_path / "blog"
+    shutil.copytree(EXAMPLE, target, ignore=shutil.ignore_patterns("public", ".rynz"))
     return target

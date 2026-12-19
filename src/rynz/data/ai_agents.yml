@@ -1,0 +1,24 @@
+# AI crawlers by purpose. Used by robots.ai: allow | search-only | block.
+# Update this file (not code) when crawlers change.
+
+# collect pages to train models
+training:
+  - GPTBot
+  - ClaudeBot
+  - Google-Extended
+  - CCBot
+  - Applebot-Extended
+  - Meta-ExternalAgent
+  - Amazonbot
+  - Bytespider
+  - cohere-ai
+
+# fetch pages to answer a search or a user's question, with a link back
+search:
+  - OAI-SearchBot
+  - ChatGPT-User
+  - Claude-SearchBot
+  - Claude-User
+  - PerplexityBot
+  - Perplexity-User
+  - DuckAssistBot

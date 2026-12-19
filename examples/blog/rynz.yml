@@ -1,0 +1,56 @@
+# The example site used by rynz's tests and docs. Dates come from frontmatter so output is stable.
+site:
+  title: example.blog
+  name: An example blog built with rynz
+  description: A small example blog that shows what rynz builds out of plain Markdown files, with class-free HTML, feeds and no JavaScript.
+  url: https://example.blog
+  language: en
+  author:
+    name: Ada Example
+    email: ada@example.blog
+    url: /about
+    same_as: [https://gitlab.com/example]
+  logo: /logo.png
+
+dates:
+  source: frontmatter
+
+navigation:
+  menu:
+    - { title: notes, url: /notes }
+    - { title: tags, url: /tags }
+    - { title: about, url: /about }
+  footer:
+    - { title: feed, url: /rss.xml }
+
+home:
+  limit: 5
+  sections: [projects]
+
+seo:
+  title_template: "{title}"
+  default_image: /logo.png
+
+feeds:
+  atom: true
+  json: true
+  per_tag: true
+
+archive:
+  title: Every note on example.blog, by year
+  description: Every post on this example blog, newest first and grouped by year, so you can see how the archive page of a rynz site looks.
+
+tags:
+  title: Topics on example.blog, from code to writing
+  description: Every topic used on this example blog with the number of posts in each one, linking to a page per topic with its own feed.
+  tag_title: "Posts about {tag} on example.blog, newest first"
+  tag_description: Every post on example.blog tagged {tag}, newest first, with a feed of its own for readers who only follow this one topic.
+
+llms: { enabled: true, about: [about] }
+indexnow: { enabled: true, key: 0123456789abcdef0123456789abcdef }
+gemini: true
+security_txt: { enabled: true, contact: "mailto:ada@example.blog" }
+humans_txt: true
+opml: true
+robots: { ai: search-only }
+hosting: { target: netlify }

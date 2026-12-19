@@ -1,0 +1,11 @@
+{{ header }}
+## Log
+
+{% for post in posts %}
+=> /{{ log }}/{{ post.slug }}.gmi {{ post.last_updated | iso }} - {{ post.title }}
+{% endfor %}
+
+=> {{ site.url }}/ Website
+{% if config.feeds.rss.enabled %}
+=> {{ site.url }}/{{ config.feeds.rss.output }} RSS feed
+{% endif %}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet href="/feed.xsl" type="text/xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>An example blog built with rynz</title>
+<link>https://example.blog/</link>
+<description>A small example blog that shows what rynz builds out of plain Markdown files, with class-free HTML, feeds and no JavaScript.</description>
+<language>en</language>
+<generator>rynz 2.1.0</generator>
+<atom:link href="https://example.blog/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Wed, 05 Mar 2025 00:00:00 +0000</lastBuildDate>
+<image>
+<url>https://example.blog/logo.png</url>
+<title>An example blog built with rynz</title>
+<link>https://example.blog/</link>
+</image>
+<item>
+<title>Highlighting code without classes or JavaScript</title>
+<link>https://example.blog/second-post</link>
+<guid isPermaLink="true">https://example.blog/second-post</guid>
+<pubDate>Wed, 05 Mar 2025 00:00:00 +0000</pubDate>
+<dc:creator>Ada Example</dc:creator>
+<category>code</category>
+<category>meta</category>
+<description>How rynz highlights fenced code with plain elements like b, i and samp, so the theme colours it and feed readers still show it cleanly.</description>
+<content:encoded><![CDATA[<p>Some code:</p>
+
+<pre><code data-lang="python"><b>def</b> <strong>add</strong>(a: <em>int</em>, b: <em>int</em>) -&gt; <em>int</em>:
+    <b>return</b> a + b  <i># simple</i></code></pre>
+
+<pre><code data-lang="bash"><em>echo</em> <samp>"$HOME"</samp> <em>--verbose</em></code></pre>
+
+<h2 id="one">One</h2>
+
+<h2 id="two">Two</h2>
+
+<h2 id="three">Three</h2>
+
+<h2 id="four">Four</h2>
+
+<figure>
+<picture><source type="image/webp" srcset="https://example.blog/img/square-64.webp 64w" sizes="(min-width: 46rem) 46rem, 100vw"><img src="https://example.blog/img/square.png" alt="A tiny square" width="64" height="64" decoding="async"></picture>
+<figcaption>A caption under the picture</figcaption>
+</figure>
+
+<p>Back to <a href="https://example.blog/first-post#a-list">the first post</a>.</p>
+]]></content:encoded>
+</item>
+<item>
+<title>The first post on this example blog, about writing</title>
+<link>https://example.blog/first-post</link>
+<guid isPermaLink="true">https://example.blog/first-post</guid>
+<pubDate>Fri, 10 Jan 2025 00:00:00 +0000</pubDate>
+<dc:creator>Ada Example</dc:creator>
+<category>writing</category>
+<category>meta</category>
+<description>The very first post on example.blog. It shows a heading, a list, a link to another note and a callout box written in plain Markdown.</description>
+<content:encoded><![CDATA[<p>Welcome. This post links to <a href="https://example.blog/second-post">the second one</a> and to <a href="https://example.blog/about">about</a>.</p>
+
+<h2 id="a-list">A list</h2>
+
+<ul>
+<li>one</li>
+<li>two</li>
+</ul>
+
+<aside>
+<strong>Note</strong>
+<p>Callouts become an aside with a title.</p>
+</aside>
+]]></content:encoded>
+</item>
+<item>
+<title>A pinned post that stays at the top of the home page</title>
+<link>https://example.blog/third-post</link>
+<guid isPermaLink="true">https://example.blog/third-post</guid>
+<pubDate>Sat, 01 Jun 2024 00:00:00 +0000</pubDate>
+<dc:creator>Ada Example</dc:creator>
+<category>writing</category>
+<description>This post is pinned, so the home page shows it first even though it is older than the others. Pinning is one frontmatter field.</description>
+<content:encoded><![CDATA[<p>Pinned posts come first on the home page.</p>
+]]></content:encoded>
+</item>
+</channel>
+</rss>

@@ -1,0 +1,7 @@
+# Shown as cards on the home page (home.sections in rynz.yml)
+- title: rynz
+  url: https://rynz.de
+  description: The static site generator that builds this site.
+- title: nss
+  url: https://gitlab.com/niharokz/nss
+  description: "Classless CSS: plain HTML, finished website."

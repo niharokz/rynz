@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="rynz">
+  <title>rynz</title>
+  <rect width="120" height="120" rx="22" fill="#070b0f"/>
+  <rect x="3" y="3" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="33" y="3" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="63" y="3" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="3" y="33" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="93" y="33" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="3" y="63" width="24" height="24" rx="4" fill="#66bdb3"/>
+  <rect x="3" y="93" width="24" height="24" rx="4" fill="#66bdb3"/>
+</svg>

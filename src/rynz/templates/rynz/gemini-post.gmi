@@ -1,0 +1,13 @@
+# {{ page.title }}
+{% if page.description %}
+
+> {{ page.description }}
+{% endif %}
+{% if page.last_updated %}
+
+Last updated {{ page.last_updated | date }}
+{% endif %}
+
+{{ body }}
+=> {{ page.permalink }} Read on the web
+=> / Home

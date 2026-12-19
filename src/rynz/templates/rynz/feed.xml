@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+{% if config.feeds.rss.stylesheet %}
+<?xml-stylesheet href="/feed.xsl" type="text/xsl"?>
+{% endif %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>{{ title }}</title>
+<link>{{ site.url }}/</link>
+<description>{{ site.description }}</description>
+<language>{{ site.language }}</language>
+<generator>{{ site.generator }}</generator>
+<atom:link href="{{ site.absolute(path) }}" rel="self" type="application/rss+xml"/>
+{% if site.updated %}
+<lastBuildDate>{{ site.updated | rfc822 }}</lastBuildDate>
+{% endif %}
+{% if site.logo %}
+<image>
+<url>{{ site.absolute(site.logo) }}</url>
+<title>{{ title }}</title>
+<link>{{ site.url }}/</link>
+</image>
+{% endif %}
+{% for post in posts %}
+<item>
+<title>{{ post.title }}</title>
+<link>{{ post.permalink }}</link>
+<guid isPermaLink="true">{{ post.permalink }}</guid>
+{% if post.created %}
+<pubDate>{{ post.created | rfc822 }}</pubDate>
+{% endif %}
+{% if site.author.name %}
+<dc:creator>{{ site.author.name }}</dc:creator>
+{% endif %}
+{% for tag in post.tags if tag not in config.tags.exclude %}
+<category>{{ tag }}</category>
+{% endfor %}
+<description>{{ post.description }}</description>
+{% if config.feeds.rss.full_content %}
+<content:encoded><![CDATA[{{ post.html | absolutize | cdata }}]]></content:encoded>
+{% endif %}
+</item>
+{% endfor %}
+</channel>
+</rss>

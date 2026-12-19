@@ -1,0 +1,20 @@
+# {{ site.name }} — all posts
+
+> {{ site.description }}
+{% for post in posts %}
+
+---
+
+# {{ post.title }}
+
+URL: {{ post.permalink }}
+{% if post.last_updated %}
+Updated: {{ post.last_updated | iso }}
+{% endif %}
+{% if post.description %}
+
+> {{ post.description }}
+{% endif %}
+
+{{ post.body | trim }}
+{% endfor %}

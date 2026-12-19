@@ -1,0 +1,57 @@
+# rynz.de — the rynz docs, built by rynz itself.
+site:
+  title: rynz
+  name: rynz — a static site generator for plain, fast websites
+  description: rynz turns Markdown into class-free HTML with no JavaScript and no tracking, with feeds, SEO, llms.txt and Gemini built in.
+  url: https://rynz.de
+  language: en
+  author:
+    name: Nihar Samantaray
+    email: hi@nihars.com
+    url: https://nih.ar/nihar
+    same_as: [https://gitlab.com/niharokz/rynz, https://pypi.org/project/rynz/]
+  logo: /logo-mark.png
+
+navigation:
+  menu:
+    - { title: start, url: /getting-started }
+    - { title: config, url: /configuration }
+    - { title: templates, url: /templates }
+    - { title: features, url: /features }
+    - { title: cli, url: /cli-reference }
+    - { title: plugins, url: /plugins }
+  footer:
+    - { title: gitlab, url: "https://gitlab.com/niharokz/rynz" }
+    - { title: pypi, url: "https://pypi.org/project/rynz/" }
+    - { title: changelog, url: /changelog }
+    - { title: feed, url: /rss.xml }
+    - { title: llms.txt, url: /llms.txt }
+
+home:
+  limit: 5
+  sections: [features]
+
+theme_options:
+  posts_heading: news
+
+seo:
+  default_image: /og-card.png
+
+archive:
+  output: news
+  title: News and releases from the rynz project
+  description: Every release note and announcement from the rynz static site generator, newest first, grouped by year, with a feed you can follow.
+
+tags:
+  title: Topics in the rynz news and release notes
+  description: Every topic used in the rynz news and release notes, with the number of posts in each one, linking to a page that lists them.
+  tag_title: "rynz news tagged {tag}, newest first"
+  tag_description: Every rynz news post and release note tagged {tag}, newest first, so you can follow one part of the project without the rest.
+
+llms:
+  enabled: true
+  about: [getting-started, configuration, config-reference, content, templates, features, cli-reference, plugins]
+  note: rynz is MIT licensed. These docs describe rynz 2.1.
+
+robots: { ai: allow }
+hosting: { target: gitlab-pages }

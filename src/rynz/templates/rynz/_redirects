@@ -1,0 +1,3 @@
+{% for old, new in rules %}
+{{ old }} {{ new }} 301
+{% endfor %}

@@ -1,0 +1,14 @@
+# nss — rynz's default theme: plain HTML, no classes, no JavaScript.
+# Stylesheet: nss (https://gitlab.com/niharokz/nss) plus a small rynz layer for highlighting and post extras.
+name: nss
+version: 3.0.0
+description: Teal on a dark grid, light mode from the system. Classless, no JavaScript.
+stylesheet: nss.css          # the bundled file pages link to (via asset('nss.css'))
+bundle: [nss.css, rynz.css]  # joined in this order into the stylesheet above
+options:
+  accent: ""                 # e.g. "#c2410c" to change --nss-accent
+  color_dark: "#070b0f"      # theme-color meta, dark mode
+  color_light: "#f6f8f8"     # theme-color meta, light mode
+  posts_heading: notes       # heading above the post list on the home page
+  home_posts: true           # show the post timeline on the home page
+  search: true               # search form on the archive and 404 pages

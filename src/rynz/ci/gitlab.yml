@@ -1,0 +1,39 @@
+# GitLab CI for a rynz site — written by `rynz init-ci gitlab`.
+# Builds with full git history (for created/updated dates), checks, deploys to GitLab Pages,
+# then tells IndexNow what changed.
+image: python:3.13
+
+variables:
+  GIT_DEPTH: "0"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - .rynz/
+
+stages:
+  - build
+  - notify
+
+pages:
+  stage: build
+  script:
+    - pip install --quiet "rynz[images]>=2.1,<2.2"
+    - rynz build --check
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+
+indexnow:
+  stage: notify
+  needs: [pages]
+  script:
+    - pip install --quiet "rynz[images]>=2.1,<2.2"
+    - rynz build
+    - rynz ping --wait 90
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+  allow_failure: true

@@ -1,0 +1,12 @@
+Contact: {{ cfg.contact }}
+Expires: {{ expires }}
+{% if cfg.encryption %}
+Encryption: {{ cfg.encryption }}
+{% endif %}
+{% if cfg.preferred_languages %}
+Preferred-Languages: {{ cfg.preferred_languages }}
+{% endif %}
+{% if cfg.policy %}
+Policy: {{ cfg.policy }}
+{% endif %}
+Canonical: {{ site.url }}/.well-known/security.txt

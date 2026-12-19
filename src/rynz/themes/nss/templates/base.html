@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+{% block head %}
+{% include "rynz/head.html" %}
+{% endblock %}
+</head>
+<body>
+{% block header %}
+<header>
+<h1><a href="/">{{ site.title }}</a></h1>
+{% if header %}
+{{ header }}
+{% elif menu %}
+<nav aria-label="Main">
+{% for item in menu %}
+<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+{% endfor %}
+</nav>
+{% endif %}
+</header>
+{% endblock %}
+{% block main %}{% endblock %}
+{% block footer %}
+<footer>
+{% if footer_menu %}
+<nav aria-label="Footer">
+{% for item in footer_menu %}
+<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+{% endfor %}
+</nav>
+{% endif %}
+{{ footer }}
+</footer>
+{% endblock %}
+</body>
+</html>

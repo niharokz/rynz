@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+<hgroup>
+<h1>{{ list.title }}</h1>
+{% if list.description %}
+<p>{{ list.description }}</p>
+{% endif %}
+</hgroup>
+<section>
+{% for year, posts in list.groups %}
+<h2>{{ year }}</h2>
+<ul>
+{% for post in posts %}
+{% set when = post.created if config.dates.show == "created" else post.last_updated %}
+<li><time datetime="{{ when | iso }}">{{ when | date }}</time> <a href="{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p><a href="/{{ config.tags.path }}">All tags</a>{% if list.feed %} · <a href="{{ list.feed }}">Feed for #{{ list.tag }}</a>{% endif %}</p>
+</section>
+</main>
+{% endblock %}

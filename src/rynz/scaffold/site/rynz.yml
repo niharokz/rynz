@@ -1,0 +1,32 @@
+# rynz.yml — every key is optional except site.title and site.url.
+# `rynz config` shows all settings with defaults; `rynz config --explain seo.og_image` explains one.
+
+site:
+  title: {{ title }}
+  name: {{ title }}
+  description: A small, fast website built with rynz.
+  url: https://example.com
+  language: en
+  author:
+    name: Your Name
+    email: you@example.com
+    url: /about
+
+navigation:
+  menu:
+    - { title: notes, url: /notes }
+    - { title: tags, url: /tags }
+    - { title: about, url: /about }
+  footer:
+    - { title: feed, url: /rss.xml }
+    - { title: sitemap, url: /sitemap.xml }
+
+home:
+  sections: [projects]
+
+seo:
+  title_template: "{title} · {site.title}"
+
+llms:
+  enabled: true
+  about: [about]

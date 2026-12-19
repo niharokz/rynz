@@ -1,0 +1,7 @@
+{# rynz/toc.html — table of contents in a native <details>, shown when page.toc is set #}
+{% if page.toc %}
+<details>
+<summary>On this page</summary>
+{{ page.toc | safe }}
+</details>
+{% endif %}

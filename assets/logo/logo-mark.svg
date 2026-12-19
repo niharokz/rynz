@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="rynz">
+  <title>rynz</title>
+  <rect x="3" y="3" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="33" y="3" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="63" y="3" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="93.5" y="3.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="3" y="33" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="33.5" y="33.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="63.5" y="33.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="93" y="33" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="3" y="63" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="33.5" y="63.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="63.5" y="63.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="93.5" y="63.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="3" y="93" width="24" height="24" rx="4" fill="#3a807a"/>
+  <rect x="33.5" y="93.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="63.5" y="93.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+  <rect x="93.5" y="93.5" width="23" height="23" rx="4" fill="none" stroke="#3a807a" stroke-opacity=".35"/>
+</svg>

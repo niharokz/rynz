@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+<article>
+<h1>{{ page.title }}</h1>
+{% include "rynz/meta.html" %}
+{% include "rynz/series.html" %}
+{% include "rynz/toc.html" %}
+{{ content }}
+{% include "rynz/prevnext.html" %}
+{% include "rynz/related.html" %}
+</article>
+</main>
+{% endblock %}

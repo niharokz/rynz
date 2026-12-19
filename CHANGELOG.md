@@ -1,6 +1,47 @@
 # Changelog
 
-## 2.0.0 — unreleased
+All notable changes to rynz. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
+
+## [2.1.0] - 2026-12-19
+
+A fresh build of rynz: new package layout, new config, new theme, a rules engine and every site script built in. A 2.0 site upgrades with one command, `rynz migrate`.
+
+### Added
+- **Config `rynz.yml`** with a single schema behind defaults, validation (file, line, key, what is allowed, "did you mean"), `rynz config --explain KEY` and the docs reference.
+- **Posts and pages by frontmatter**: `type: post` (pages are the default), no magic tag. URLs come from the slug, never the folder.
+- **Dates from git**: `created` = first commit, `updated` = last commit, one batched `git log`, cached; frontmatter wins; shallow-clone warning. `dates.show`, `ago` filter.
+- **Content model**: `summary`, `pinned`, `series` (with prev/next inside), `related` posts, data-driven pages (`data: projects.yml`), `stale_after`, `toc: auto`, home sections from `data/`.
+- **Class-free highlighting** for Python, Bash, YAML, JSON, HTML, CSS, Go, SQL and diffs, using `<b> <i> <samp> <var> <strong> <em> <ins> <del>`; reads fine without CSS.
+- **Markdown**: heading anchors, callouts (`> [!NOTE]` → `<aside>`), figures from image titles, `.md` link rewriting, `rel` on external links, footnotes in a labelled section.
+- **SEO**: `rynz/head.html` (title template, description, canonical, robots, theme-color, icons, Open Graph, Twitter card, article times and tags, feed links, fingerprinted stylesheet) and JSON-LD (WebSite + Person, BlogPosting, WebPage, CollectionPage, BreadcrumbList).
+- **Images** (`pip install rynz[images]`): a 1200×630 OG card per page, responsive WebP copies in `<picture>`, `rynz images --icons` for a favicon set; skipped with one notice without Pillow.
+- **Feeds**: RSS with `content:encoded`, categories, channel image and an XSL stylesheet; Atom; JSON Feed 1.1; per-tag feeds.
+- **Built-in site files**: `llms.txt` / `llms-full.txt`, IndexNow key + `rynz ping` (`--all`, `--since`, `--wait`, `--dry-run`, never fails CI), Gemini capsule (posts only, header partial), `security.txt` (expiry refreshed each build), `humans.txt`, `robots.txt` with `robots.ai: allow | search-only | block` from a data list of crawlers.
+- **Hosting**: `hosting.target` writes `_redirects` (GitLab Pages, Cloudflare Pages, Netlify) and `_headers` with immutable caching for fingerprinted CSS and a strict CSP (Cloudflare Pages, Netlify).
+- **Theme nss**: the classless nss stylesheet plus a small rynz layer; templates for home, post, page, list, tag and 404; built-in partials `rynz/meta.html`, `toc.html`, `prevnext.html`, `related.html`, `series.html`, `tags.html`, `search.html`; `theme_options` (accent, theme colours, home timeline, search).
+- **One template context** for every template: `page, site, config, content, header, footer, menu, footer_menu, list, feeds`.
+- **`rynz check`** rules engine with severities, `--strict`, `--rule`, `--json`, `check.ignore`: broken links and anchors, title/description length and duplicates, forbidden markup, `lang`, heading order, alt text, image size, page weight, stale pages, drafts linked from published pages, static/generated overlaps.
+- **Commands**: `ping`, `images`, `theme list|show|eject`, `plugins list`, `stats`, `clean`, `help`; global `-C`, `-q`, `-v`, `--no-color`; examples in every `--help`.
+- **`rynz migrate`** converts a 2.0 site: config, partials, frontmatter, `llms.py` / IndexNow / `gem.py` scripts to config switches, and lists leftovers. Refuses to run on a dirty git tree.
+- **`rynz init-ci`** for GitLab Pages, GitHub Pages, Cloudflare Pages and rsync, with full git history.
+- Plugin API v1: hooks `config_loaded`, `page_loaded`, `markdown_rendered`, `page_rendered`, `site_built`, `after_write`; `@generator`, `@check_rule`, `@filter`, `@template_global`. Built-in features use the same API.
+- Logo, ARCHITECTURE.md, RELEASING.md, the rynz.de docs site in `docs/`, and an example site in `examples/blog/`.
+
+### Changed
+- Package moved to `src/rynz/`, built with hatchling. Dependencies: markdown2, Jinja2, PyYAML; Pillow only in `[images]`. `rich` and Pygments are no longer needed.
+- `rynz serve` binds to 127.0.0.1 by default and warns, listing every address, when bound to a public one.
+- Builds write to a temporary folder that is swapped in only on success. Static files no longer override generated ones: the generated file wins and the overlap is reported.
+- The cache moved from `.rynz-cache.json` to the `.rynz/` folder.
+- `rynz new` creates `content/note/`, `content/_index.md`, `content/_partials/`, `data/` and a `.gitignore` with `public/` and `.rynz/`.
+- Releases publish to PyPI only from a `v*` tag, through PyPI Trusted Publishing.
+
+### Removed
+- `config.yml` and its 1.x key names (run `rynz migrate`).
+- The `posts.tag` setting and hook names from 2.0 (`config`, `page`, `html`, `site`, `context`, `done`); using an old hook name explains its new name.
+- Inline-style Pygments highlighting.
+
+## [2.0.0] - 2026-10
+
 
 A rewrite of rynz's internals. Sites built with 1.x keep working; see "Upgrading from rynz 1.x" in the README.
 

@@ -1,0 +1,7 @@
+{# rynz/prevnext.html — older and newer posts #}
+{% if page.is_post and (page.prev or page.next) %}
+<nav aria-label="Older and newer posts">
+{% if page.prev %}<a href="{{ page.prev.url }}" rel="prev"><small>← older</small> {{ page.prev.title }}</a>{% endif %}
+{% if page.next %}<a href="{{ page.next.url }}" rel="next"><small>newer →</small> {{ page.next.title }}</a>{% endif %}
+</nav>
+{% endif %}

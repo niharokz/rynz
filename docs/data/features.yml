@@ -1,0 +1,18 @@
+- title: Class-free HTML
+  url: /markdown
+  description: No class, no style=, no JavaScript. Code is highlighted with plain elements.
+- title: SEO built in
+  url: /seo
+  description: Titles, canonical, Open Graph, Twitter cards and JSON-LD from one partial.
+- title: Feeds and site files
+  url: /feeds
+  description: RSS, Atom, JSON Feed, sitemap, robots.txt with an AI policy, llms.txt.
+- title: A rules engine
+  url: /check
+  description: Broken links, title lengths, page weight and markup purity, before Bing tells you.
+- title: Images and cards
+  url: /images
+  description: A social card per page, WebP sizes and a favicon set, with rynz[images].
+- title: Gemini and IndexNow
+  url: /gemini
+  description: A Gemini capsule of your posts, and rynz ping for search engines.

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+<main>
+<hgroup>
+<h1>{{ page.title if page.source else "Page not found" }}</h1>
+<p>{{ page.description if page.source and page.description else "That address doesn't exist here (any more)." }}</p>
+</hgroup>
+{% if content %}
+<article>
+{{ content }}
+</article>
+{% endif %}
+{% if theme.search %}
+{% include "rynz/search.html" %}
+{% endif %}
+<p><a href="/">← Home</a></p>
+</main>
+{% endblock %}

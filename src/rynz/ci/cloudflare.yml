@@ -1,0 +1,29 @@
+# GitLab CI that deploys a rynz site to Cloudflare Pages — written by `rynz init-ci cloudflare`.
+# Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as masked CI/CD variables, and
+# hosting.target: cloudflare-pages in rynz.yml (writes _headers and _redirects).
+variables:
+  GIT_DEPTH: "0"
+  PROJECT_NAME: "my-site"
+
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  image: python:3.13
+  script:
+    - pip install --quiet "rynz[images]>=2.1,<2.2"
+    - rynz build --check
+  artifacts:
+    paths:
+      - public
+
+deploy:
+  stage: deploy
+  image: node:22
+  needs: [build]
+  script:
+    - npx --yes wrangler@3 pages deploy public --project-name "$PROJECT_NAME" --branch "$CI_COMMIT_REF_NAME"
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH

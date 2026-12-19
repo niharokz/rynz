@@ -1,0 +1,11 @@
+# example.blog on Gemini
+
+Ada's notes, also on the small web.
+
+## Log
+
+=> /log/second-post.gmi 2025-03-05 - Highlighting code without classes or JavaScript
+=> /log/first-post.gmi 2025-02-01 - The first post on this example blog, about writing
+=> /log/third-post.gmi 2024-06-01 - A pinned post that stays at the top of the home page
+
+=> https://example.blog/ Website

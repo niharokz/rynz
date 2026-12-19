@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block main %}
+<section>
+{{ content }}
+{% for name in config.home.sections %}
+{% set items = site.data[name] %}
+{% if items %}
+<h2>{{ name | replace("_", " ") }}</h2>
+<ul>
+{% for item in items %}
+<li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.description %} {{ item.description }}{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+{% if theme.home_posts and list.items %}
+<h2>{{ theme.posts_heading }}</h2>
+<ul>
+{% for post in list.items %}
+{% set when = post.created if config.dates.show == "created" else post.last_updated %}
+<li><time datetime="{{ when | iso }}">{{ when | date }}</time> <a href="{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+{% if config.archive.enabled and site.posts | length > list.items | length %}
+<p><a href="/{{ config.archive.output }}">All {{ site.posts | length }} {{ theme.posts_heading }} →</a></p>
+{% endif %}
+{% endif %}
+</section>
+{% set home_footer = partial("home-footer") %}
+{% if home_footer %}
+<section>
+{{ home_footer }}
+</section>
+{% endif %}
+{% endblock %}

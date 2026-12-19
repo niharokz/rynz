@@ -1,0 +1,31 @@
+/* ── rynz layer for nss: class-free code highlighting and post extras ─────
+   Code tokens are plain elements inside pre code (see rynz's highlighter):
+   b keyword · i comment · samp string · var number · strong function · em builtin */
+pre code :is(b,i,samp,var,strong,em){font:inherit;font-style:normal;padding:0;border:0;background:none;border-radius:0;white-space:inherit}
+pre code b{color:var(--nss-ink);font-weight:600}
+pre code i{color:var(--nss-muted);font-style:italic}
+pre code samp{color:var(--nss-ok)}
+pre code var{color:var(--nss-warn)}
+pre code strong{color:var(--nss-accent-2);font-weight:600}
+pre code em{color:var(--nss-accent-2)}
+pre code ins{display:inline-block;width:100%;background:color-mix(in srgb,var(--nss-ok) 16%,transparent);border-radius:0;padding:0}
+pre code del{display:inline-block;width:100%;color:var(--nss-fg);text-decoration:none;background:color-mix(in srgb,var(--nss-bad) 16%,transparent)}
+pre code mark{background:color-mix(in srgb,var(--nss-bad) 30%,transparent);color:inherit}
+/* heading anchors: quiet until hovered or focused */
+:is(h2,h3,h4)>a[href^="#"]:last-child{margin-left:.35rem;color:var(--nss-muted);text-decoration:none;opacity:0;transition:opacity .2s}
+:is(h2,h3,h4):hover>a[href^="#"]:last-child,:is(h2,h3,h4)>a[href^="#"]:last-child:focus-visible{opacity:1}
+/* older / newer cards */
+nav[aria-label="Older and newer posts"]{display:grid;gap:.75rem;margin:3rem 0 0}
+nav[aria-label="Older and newer posts"]>a{display:block;padding:.9rem 1.1rem;border:1px solid var(--nss-line);border-radius:var(--nss-radius);background:var(--nss-surface);text-decoration:none;font-weight:600}
+nav[aria-label="Older and newer posts"]>a:hover{border-color:var(--nss-accent)}
+nav[aria-label="Older and newer posts"]>a>small{display:block;margin-bottom:.2rem}
+nav[aria-label="Older and newer posts"]>a[rel=next]{text-align:right}
+@media (min-width:40rem){nav[aria-label="Older and newer posts"]{grid-template-columns:1fr 1fr}nav[aria-label="Older and newer posts"]>a[rel=next]:only-child{grid-column:2}}
+/* meta line under a title */
+article>h1+p:has(>small){margin-top:-.4rem}
+article>h1+p>small mark{font-size:.72rem}
+/* related posts and footnotes inside an article */
+article>section[aria-label]{margin-top:3rem}
+article>section[aria-label="Footnotes"]{font-size:.9rem;color:var(--nss-muted)}
+picture{display:block}
+picture>img{margin-inline:auto}

@@ -1,315 +1,272 @@
+<p align="center"><img src="https://gitlab.com/niharokz/rynz/-/raw/master/assets/logo/logo.svg" alt="rynz" width="300"></p>
+
 # rynz
 
-**rynz turns a folder of Markdown files into a plain, fast website.** No JavaScript, no tracking, no build chain: one command and you have HTML you can host anywhere.
+**rynz turns a folder of Markdown files into a plain, fast website: class-free HTML, no JavaScript, no tracking.**
 
-It powers [nih.ar](https://nih.ar), a personal site that has been online since 2011.
+It builds [nih.ar](https://nih.ar) and its own site, [rynz.de](https://rynz.de). Everything a personal site needs (feeds, sitemap, SEO tags, JSON-LD, social cards, `llms.txt`, IndexNow, a Gemini capsule, `security.txt`) is built in and switched on in one config file, so your site repository holds content, not scripts.
 
-- **Write in Markdown.** Tables, footnotes, task lists and highlighted code work out of the box.
-- **Plain HTML out.** Zero JavaScript, and no CSS classes unless you add them.
-- **Yours to change.** Every template and stylesheet is a normal file you can override.
+```bash
+pip install rynz
+rynz new my-site && cd my-site
+rynz serve
+```
 
 ---
 
 ## Contents
 
+- [Why rynz](#why-rynz)
+- [Features](#features)
 - [Quick start](#quick-start)
-- [Writing a post](#writing-a-post)
-- [Project layout](#project-layout)
+- [A site, file by file](#a-site-file-by-file)
+- [Writing](#writing)
 - [Configuration](#configuration)
 - [Commands](#commands)
 - [Templates and themes](#templates-and-themes)
 - [Plugins](#plugins)
 - [Deploying](#deploying)
-- [Upgrading from rynz 1.x](#upgrading-from-rynz-1x)
+- [Upgrading from 2.0](#upgrading-from-20)
+- [Development](#development)
 - [FAQ](#faq)
 
 ---
+
+## Why rynz
+
+- **Plain HTML out.** No `class` attributes, no inline `style=`, no JavaScript. The only `<script>` is JSON-LD, which is data and never runs. A test checks every page rynz generates.
+- **Batteries included.** If your site needs it, it's a config switch, not a script in your repo.
+- **Checks you'd otherwise get from a webmaster tool.** `rynz check` finds broken links and anchors, titles and descriptions that are too long or too short, missing alt text, forbidden markup, heavy pages and stale pages before Bing or Google do.
+- **Small and readable.** Python 3.10+, three dependencies (markdown2, Jinja2, PyYAML), small single-purpose modules. Pillow is optional, for images.
+
+## Features
+
+| Area | What you get |
+|---|---|
+| Content | Markdown with tables, footnotes, task lists; posts and pages by one frontmatter field; drafts, series, related posts, pinned posts, data-driven pages from YAML/CSV |
+| Dates | Created and updated dates from git (or frontmatter, or file times), `ago` filter, stale-page warnings |
+| Markdown | Class-free syntax highlighting for Python, Bash, YAML, JSON, HTML, CSS, Go, SQL and diffs; heading anchors; callouts (`> [!NOTE]`); figures with captions; image width/height; lazy loading; link rewriting |
+| SEO | One `rynz/head.html` partial: title, description, canonical, robots, Open Graph, Twitter card, icons, feeds, JSON-LD (WebSite, Person, BlogPosting, WebPage, CollectionPage, BreadcrumbList) |
+| Images (`rynz[images]`) | A 1200×630 social card per page, responsive WebP sizes in `<picture>`, a favicon set from your logo |
+| Feeds | RSS with full content and a browser-friendly XSL stylesheet, Atom, JSON Feed, per-tag feeds |
+| Site files | `sitemap.xml` with images, `robots.txt` with an AI-crawler policy, `llms.txt` and `llms-full.txt`, IndexNow key and `rynz ping`, `security.txt`, `humans.txt`, OPML blogroll |
+| Hosting | `_redirects` and `_headers` for GitLab Pages, Cloudflare Pages or Netlify; HTML redirects elsewhere; fingerprinted CSS for long caching |
+| Small web | A Gemini capsule of your posts |
+| Theme | **nss**: teal on a dark grid, light mode from the system, reduced motion respected, no classes |
+| Tools | `serve` (local by default), `check`, `stats`, `migrate`, `init-ci`, `theme eject`, a public plugin API |
 
 ## Quick start
 
 You need Python 3.10 or newer.
 
 ```bash
-pip install rynz
+pip install rynz            # or: pip install "rynz[images]" for OG cards and WebP
 rynz new my-site
 cd my-site
-rynz serve
+rynz serve                  # http://127.0.0.1:5555, rebuilds when you save
 ```
 
-Open http://127.0.0.1:5555. You'll see a working site with a sample post. Every time you save a file, rynz rebuilds the site; refresh the browser to see the change.
-
-When you're ready to publish:
+Write a post:
 
 ```bash
-rynz build
+rynz add post "Hardening sshd on a home server"
 ```
 
-The finished site is in `public/`. Upload that folder to any web host.
-
----
-
-## Writing a post
+Build and check the site:
 
 ```bash
-rynz add "My first post"
+rynz build --check
 ```
 
-This creates `content/note/my-first-post.md`:
+The finished site is in `public/`. Upload it anywhere, or run `rynz init-ci gitlab` for a ready-made deploy pipeline.
 
-```markdown
----
-title: "My first post"
-description: ""
-date: 2026-10-05
-tags: [note]
-draft: true
----
+## A site, file by file
 
-Start writing here.
 ```
-
-The part between the `---` lines is the **frontmatter**: settings for this page. Everything below it is your post, written in Markdown.
-
-A new post starts as a **draft**: `rynz serve` shows it, `rynz build` leaves it out. Delete the `draft: true` line when you want to publish it.
-
-**Posts and pages.** A file with the `note` tag is a *post*: it appears in the list on your home page and in the RSS feed. A file without it is a *page*, like an About page: it gets built, but isn't listed.
-
-### Frontmatter fields
-
-Only `title` is needed. Everything else is optional.
-
-| Field | What it does | Example |
-| --- | --- | --- |
-| `title` | Page title | `title: "Hello"` |
-| `description` | One line shown in search results, social previews and the feed | `description: "Why I self-host"` |
-| `date` | When it was first published | `date: 2026-10-05` |
-| `updated` | When you last changed it meaningfully | `updated: 2026-11-01` |
-| `tags` | Tags; `note` makes it a post | `tags: [note, linux]` |
-| `draft` | Leave it out of `rynz build` | `draft: true` |
-| `slug` | Change the file name in the URL | `slug: hello` |
-| `template` | Use a different template for this page | `template: wide.html` |
-| `image` | Image for social previews | `image: /img/cover.png` |
-| `aliases` | Old URLs that should redirect here | `aliases: [old-name]` |
-| `noindex` | Ask search engines to skip it | `noindex: true` |
-| `nofeed` | Keep a post out of the feed | `nofeed: true` |
-| `toc` | Show a table of contents | `toc: true` |
-| `head` | Extra HTML for this page's `<head>` | `head: '<meta name="x" content="y">'` |
-
-Any other field you add is kept and available in templates as `page.extra.<name>`.
-
----
-
-## Project layout
-
-```text
 my-site/
-├── config.yml        site settings
-├── content/          your writing
-│   ├── home.md       text at the top of the home page
-│   ├── about.md      a page  → about.html
-│   └── note/         posts (any folder depth works)
-│       └── hello-world.md
-├── data/             YAML files available to templates as site.data
-├── static/           files copied as-is: images, CSS, favicon
-├── template/         your own templates (override the theme's)
-└── public/           the built site — created by `rynz build`
+  rynz.yml                  the config (only site.title and site.url are required)
+  content/
+    _index.md               the home page text
+    note/                   every note: a post (type: post) or a page
+    _partials/              header.md, footer.md, gemini-header.gmi, any partial you like
+  data/                     YAML or CSV for data-driven pages and home sections
+  templates/                optional overrides of theme templates (rynz theme eject post.html)
+  static/                   copied as-is: images, icons, files
+  public/                   the built site (not committed)
+  .rynz/                    cache (not committed)
 ```
 
+URLs come from the file name: `content/note/vim.md` becomes `/vim`. Moving a note between folders never changes its URL.
+
+## Writing
+
+~~~markdown
 ---
+title: Hardening sshd on a home server
+description: The sshd settings I change on every new server, and why.
+type: post
+tags: [linux, security]
+---
+
+Plain **Markdown**. Code is highlighted without classes:
+
+```bash
+sudo systemctl restart sshd
+```
+
+> [!TIP]
+> Callouts become an aside with a title.
+~~~
+
+| Field | Meaning |
+|---|---|
+| `title` | Required. Search engines like 30–60 characters |
+| `description` | Meta description, feeds, cards. Aim for 120–160 characters |
+| `type` | `post` (dated, in feeds, archive and home) or `page` (the default) |
+| `tags` | A list; each tag gets a page |
+| `created`, `updated` | Override the dates from git (`date` is an alias of `created`) |
+| `draft` | Only built with `--drafts` and by `rynz serve` |
+| `slug` | URL, if not the file name |
+| `aliases` | Old URLs that should redirect here |
+| `toc` | `true`, `false` or `auto` (on with 4+ headings) |
+| `pinned`, `series`, `summary`, `image`, `noindex`, `nofeed`, `template`, `data`, `stale_after`, `head` | See the [content docs](https://rynz.de/content) |
 
 ## Configuration
 
-`config.yml` needs just two lines:
+Everything lives in `rynz.yml`. Only `site.title` and `site.url` are required; everything else has a default. Mistakes name the line, the key, what you wrote and what is allowed:
 
-```yaml
-title: My site
-url: https://example.com
+```
+✗ rynz.yml:12  content.urls  expected one of clean, pretty, flat, got 'short'
 ```
 
-Everything else has a sensible default. Here is a fuller example with the common options:
+A typical config:
 
 ```yaml
-title: My site
-url: https://example.com
-description: Notes on Linux, homelabs and banking software.
-author: Your Name
-language: en
-image: /img/card.png        # default social preview image
-theme: default
+site:
+  title: nih.ar
+  name: nihar's page on the internet
+  description: Notes on Linux, self-hosting and the small tools I build.
+  url: https://nih.ar
+  language: en-IN
+  author: { name: Nihar Samantaray, email: hi@nihars.com, url: /nihar }
+  logo: /logo.png
 
-menu:                        # links in the header
-  - name: about
-    url: /about.html
-footer_menu:                 # links in the footer
-  - name: feed
-    url: /rss.xml
+navigation:
+  menu: [{ title: notes, url: /notes }, { title: now, url: /now }]
 
-urls: flat                   # flat: /about.html · clean: /about · pretty: /about/
-tags: true                   # a page per tag at /tag/<name>.html
-archive: true                # /archive.html with posts grouped by year
-gemini: false                # also build a Gemini capsule
+seo:
+  og_image: auto             # a social card per page (needs rynz[images])
 
-markdown:
-  highlight:
-    style: monokai           # any Pygments style name
+llms: { enabled: true, about: [nihar, now, uses] }
+indexnow: { enabled: true, key: 5e1e0794f9aec601f786cc76103adfd2 }
+robots: { ai: search-only }  # allow search agents, block training crawlers
+hosting: { target: gitlab-pages }
 ```
 
-### All options
-
-| Option | Default | What it does |
-| --- | --- | --- |
-| `title`, `url` | — | Required |
-| `description`, `author`, `email`, `language`, `image` | empty, `en` | Used in meta tags and the feed |
-| `theme` | none | `default`, or a path to your own theme folder |
-| `menu`, `footer_menu` | `[]` | Lists of `{name, url}` links |
-| `urls` | `flat` | How pages are linked: `flat`, `clean` or `pretty` |
-| `paths.content` / `templates` / `static` / `output` / `data` | `content`, `template`, `static`, `public`, `data` | Folder names |
-| `partials.home` / `header` / `footer` | `content/home.md` … | Markdown snippets used by templates |
-| `templates.home` / `note` / `list` | `home.html`, `note.html`, `list.html` | Which templates to use |
-| `posts.tag` | `note` | The tag that makes a page a post |
-| `markdown.extras` | tables, footnotes, fenced code… | [markdown2 extras](https://github.com/trentm/python-markdown2/wiki/Extras) to enable |
-| `markdown.highlight` | on, `monokai` | Code highlighting; `highlight: false` turns it off |
-| `markdown.strip_classes` | `true` | Remove the CSS classes Markdown adds |
-| `markdown.lazy_images` | `true` | Add `loading="lazy"` and image sizes |
-| `feed` | on, `rss.xml` | `output`, `limit`, `full_content`, `tag_feeds` |
-| `sitemap`, `robots` | on | `sitemap.xml` and `robots.txt` |
-| `tags`, `archive`, `opml`, `gemini` | off | Extra pages; set to `true` to turn on |
-| `redirects` | on | Redirect pages for `aliases:` |
-| `reading_speed` | `200` | Words per minute for reading time |
-| `plugins` | `[]` | Your plugins (see [Plugins](#plugins)) |
-
-Run `rynz config` to see every value your site is actually using.
-
----
+`rynz config` prints every setting with its default; `rynz config --explain robots.ai` explains one. The full reference is at [rynz.de/config-reference](https://rynz.de/config-reference).
 
 ## Commands
 
 | Command | What it does |
-| --- | --- |
-| `rynz new my-site` | Start a new site in `my-site/` |
-| `rynz add "Title"` | Create a new post (as a draft) |
-| `rynz serve` | Preview at http://127.0.0.1:5555; rebuilds when you save. `-p 8080` for another port |
-| `rynz build` | Build the site into `public/`. `--drafts`, `--incremental`, `--check` |
-| `rynz check` | Find broken links, missing titles and images without alt text |
-| `rynz config` | Show your full configuration and check it for mistakes |
-| `rynz migrate` | Upgrade a rynz 1.x `config.yml` to the new key names |
-| `rynz init-ci gitlab` | Write a deploy file: `gitlab`, `cloudflare` or `rsync` |
+|---|---|
+| `rynz new <dir>` | Create a site |
+| `rynz add post\|page "Title"` | Start a draft with full frontmatter |
+| `rynz build [--drafts] [--incremental] [--check] [--out DIR] [--clean]` | Build into `public/` |
+| `rynz serve [--host] [--port] [--no-drafts] [--no-watch] [--open]` | Preview locally, rebuild on save |
+| `rynz check [--strict] [--rule R] [--json]` | Run the rules engine on the built site |
+| `rynz ping [--all] [--since REF] [--wait S] [--dry-run]` | Submit changed URLs to IndexNow |
+| `rynz config [--explain KEY] [--validate]` | Show, explain or validate the config |
+| `rynz migrate [--dry-run]` | Upgrade a 2.0 site in one step |
+| `rynz init-ci gitlab\|github\|cloudflare\|rsync` | Write a deploy pipeline |
+| `rynz images [--icons] [--og] [--webp]` | Favicon set from your logo; warm image caches |
+| `rynz theme list\|show\|eject <file>` | Inspect the theme or override one template |
+| `rynz plugins list` | Built-in features and plugins, on or off |
+| `rynz stats` | Posts, pages, words, tags, page weights |
+| `rynz clean` | Remove `public/` and `.rynz/` |
 
-Add `-q` for quiet output or `--verbose` for every step. `rynz -C path/to/site build` runs in another folder.
-
----
+Every command takes `-C DIR`, `-q`, `-v` and `--no-color`; `rynz help <command>` shows examples.
 
 ## Templates and themes
 
-rynz looks for each template in this order:
+Every template gets the same context:
 
-1. your `template/` folder
-2. the theme named in `config.yml`
-3. rynz's built-in templates
+| Name | What it is |
+|---|---|
+| `page` | The current page (home and list pages get a virtual page) |
+| `site` | Title, name, URL, author, `posts`, `pages`, `tags`, `data` |
+| `config` | The merged `rynz.yml` |
+| `content` | The page body as HTML |
+| `header`, `footer` | Rendered `_partials/header.md` and `footer.md` |
+| `menu`, `footer_menu` | Links with a `current` flag |
+| `list` | On list pages: `kind`, `title`, `description`, `items`, `groups` (by year) |
+| `feeds` | Feed links for `<head>` |
 
-So to change one thing, copy just that file into `template/` and edit it. To change the look, put your own `nss.css` in `static/`.
+Lookup order: the page's `template:` → your `templates/` → the theme → rynz's built-in partials (`rynz/head.html`, `rynz/meta.html`, `rynz/toc.html`, `rynz/prevnext.html`, `rynz/related.html`, `rynz/series.html`, `rynz/tags.html`, `rynz/search.html`). To change one, run `rynz theme eject post.html` and edit the copy.
 
-The default theme's files are `base.html`, `home.html`, `note.html`, `list.html`, `partials/head.html`, `partials/nav.html`, `partials/footer.html`, `feed.xml`, `sitemap.xml` and `robots.txt`.
-
-### What templates can use
-
-| Variable | Contains |
-| --- | --- |
-| `page.title`, `page.description`, `page.date`, `page.updated`, `page.tags` | From frontmatter |
-| `page.html` | The page's content as HTML |
-| `page.url`, `page.permalink` | Link (`/about.html`) and full address |
-| `page.toc`, `page.reading_time`, `page.words` | Table of contents, minutes, word count |
-| `page.prev`, `page.next` | Older and newer post |
-| `site.posts`, `site.pages` | Every post / every page, newest first |
-| `site.tags`, `site.years` | Posts grouped by tag / by year |
-| `site.data.<file>` | Contents of `data/<file>.yml` |
-| `site.home`, `site.header`, `site.footer` | The Markdown snippets, as HTML |
-| `config` | Everything in `config.yml` |
-
-Filters: `date("%d %b %Y")`, `iso`, `rfc822`, `xml`, `absolute_url`.
-
----
+The default theme, **nss**, uses [nss](https://gitlab.com/niharokz/nss), a classless stylesheet that recognises page structures from plain HTML. Set `theme_options: { accent: "#c2410c" }` to recolour it, or put your own `nss.css` in `static/` to replace it.
 
 ## Plugins
 
-A plugin is a Python file with a `register` function. List it in `config.yml`:
-
-```yaml
-title: My site
-url: https://example.com
-plugins:
-  - plugins/humans.py
-```
-
-`plugins/humans.py`:
+Built-in features and third-party plugins use the same API:
 
 ```python
-def register(rynz):
-    @rynz.generator
-    def humans(site, render):
-        yield "humans.txt", f"Written by {site.config['author']}\n"
+from rynz.plugins import OutputFile
 
-    @rynz.hook("html")
-    def highlight_todos(html, page, site):
-        return html.replace("TODO", "<mark>TODO</mark>")
+def register(api):
+    @api.hook("page_rendered")
+    def stamp(page, html):
+        return html.replace("</footer>", "<p>Made by hand.</p></footer>")
+
+    @api.generator
+    def colophon(site, ctx):
+        yield OutputFile("colophon.txt", f"{site.title} has {len(site.posts)} posts")
 ```
 
-| Hook | Runs | Arguments |
-| --- | --- | --- |
-| `config` | after config.yml is read | `config` |
-| `page` | after a page's frontmatter is read | `page, site` |
-| `html` | after Markdown becomes HTML; return the new HTML | `html, page, site` |
-| `site` | after posts and tags are collected | `site` |
-| `context` | before a page's template renders | `context, page, site` |
-| `done` | after every file is written | `site, written` |
-
-Also available: `@rynz.generator` to add files (yield `path, content`) and `@rynz.filter("name")` to add a template filter. rynz's own feed, sitemap, tags, archive, redirects, OPML and Gemini output are built with this same API; see `rynz/features/` for examples.
-
----
+List a module or `.py` file under `plugins:` in `rynz.yml`, or publish a package with a `rynz.plugins` entry point. Hooks: `config_loaded`, `page_loaded`, `markdown_rendered`, `page_rendered`, `site_built`, `after_write`; plus `@api.generator`, `@api.check_rule`, `@api.filter` and `@api.template_global`. See [rynz.de/plugins](https://rynz.de/plugins).
 
 ## Deploying
 
-`rynz init-ci` writes a ready-to-use deploy file:
-
-| Where | Command | Notes |
-| --- | --- | --- |
-| GitLab Pages | `rynz init-ci gitlab` | Builds and publishes on every push to your main branch |
-| Cloudflare Workers | `rynz init-ci cloudflare` | Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as CI variables |
-| Your own server | `rynz init-ci rsync` | Then `DEST=user@host:/srv/www ./deploy.sh` |
-
-Every option runs `rynz build --check` first, so a broken link stops the deploy.
-
----
-
-## Upgrading from rynz 1.x
-
-Your 1.x site builds with 2.0 as it is. rynz prints a warning listing the old config keys, and pages come out the same except for intended fixes:
-
-- Markdown tables, fenced code and lists directly under a bold line now render properly.
-- Headings get `id`s, so you can link to them.
-- The feed's `<description>` is filled from your config.
-- `sitemap.xml` and `robots.txt` are added.
-
-When you're ready, run:
-
 ```bash
-rynz migrate
+rynz init-ci gitlab       # GitLab Pages + IndexNow ping
+rynz init-ci github       # GitHub Pages
+rynz init-ci cloudflare   # Cloudflare Pages (via GitLab CI)
+rynz init-ci rsync        # deploy.sh for your own server
 ```
 
-It renames the old keys in `config.yml` (keeping your comments) and saves a backup as `config.yml.bak`. Renamed commands: `create` → `new`, `deploy` → `build`, `test` → `check`. The old names still work in 2.0. `rynz save` was removed; use git directly.
+Each pipeline clones the full git history (for correct dates), runs `rynz build --check`, and deploys `public/`.
 
----
+## Upgrading from 2.0
+
+```bash
+pip install -U rynz
+rynz migrate --dry-run    # see every change
+rynz migrate              # do it (needs a clean git tree)
+rynz build --check
+```
+
+`migrate` converts `config.yml` to `rynz.yml`, moves the home/header/footer partials, updates frontmatter (`subtitle` → `description`, `date` → `updated`, the posts tag → `type: post`), turns `llms.py`, IndexNow and `gem.py` scripts into config switches, and lists the files you no longer need. Nothing is deleted for you.
+
+## Development
+
+```bash
+git clone https://gitlab.com/niharokz/rynz && cd rynz
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+ruff check src tests && mypy && pytest
+```
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for how the code fits together, [CONTRIBUTING.md](CONTRIBUTING.md) for the rules, and [RELEASING.md](RELEASING.md) for publishing to PyPI.
 
 ## FAQ
 
-**Does the output really have no JavaScript?** Yes. Not on your pages, not in `rynz serve`. That's why you refresh the browser yourself after a rebuild.
+**Can I use classes in my own content?** rynz strips `class` and `style` from what Markdown generates, but raw HTML you write stays as written. `rynz check` will flag it; remove `class` from `check.forbid` if you really want it.
 
-**Why does code highlighting use `style=""` instead of classes?** So highlighted code works with class-free stylesheets. Turn it off with `markdown: {highlight: false}`.
+**Does `rynz serve` reload the browser?** No: that would need JavaScript. Refresh after a rebuild.
 
-**Can I use my own CSS framework?** Yes. Put your stylesheet in `static/` and your templates in `template/`.
+**Why are my dates wrong in CI?** Shallow clones lose history. Set `GIT_DEPTH: 0` (GitLab) or `fetch-depth: 0` (GitHub); `rynz init-ci` does this for you.
 
-**Where do I report a bug?** At [gitlab.com/niharokz/rynz/-/issues](https://gitlab.com/niharokz/rynz/-/issues).
+**Where do logs go?** Nowhere on disk. rynz prints to the terminal; its cache is in `.rynz/` inside your site.
 
 ---
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · MIT License · made by [Nihar](https://nih.ar)
+MIT licence · [rynz.de](https://rynz.de) · [Changelog](CHANGELOG.md)

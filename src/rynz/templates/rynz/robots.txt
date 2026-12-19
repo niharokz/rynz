@@ -1,0 +1,26 @@
+# robots.txt for {{ site.url }} — written by {{ site.generator }}
+{% if blocked %}
+# AI crawlers: {{ mode }}
+{% for agent in blocked %}
+User-agent: {{ agent }}
+{% endfor %}
+Disallow: /
+
+{% endif %}
+{% if allowed %}
+{% for agent in allowed %}
+User-agent: {{ agent }}
+{% endfor %}
+Allow: /
+
+{% endif %}
+User-agent: *
+Allow: /
+{% if config.sitemap.enabled %}
+
+Sitemap: {{ site.url }}/sitemap.xml
+{% endif %}
+{% if config.robots.extra %}
+
+{{ config.robots.extra }}
+{% endif %}

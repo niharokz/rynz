@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+<head>
+<title>{{ site.name }} — blogroll</title>
+<ownerName>{{ site.author.name }}</ownerName>
+</head>
+<body>
+{% for item in items %}
+<outline type="rss" text="{{ item.title }}" title="{{ item.title }}" htmlUrl="{{ item.url }}"{% if item.feed %} xmlUrl="{{ item.feed }}"{% endif %}/>
+{% endfor %}
+</body>
+</opml>

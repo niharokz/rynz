@@ -1,0 +1,11 @@
+{# rynz/related.html — posts that share the most tags #}
+{% if page.related %}
+<section aria-label="Related posts">
+<h2>Related</h2>
+<ul>
+{% for post in page.related %}
+<li><a href="{{ post.url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}

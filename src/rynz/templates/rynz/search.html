@@ -1,0 +1,11 @@
+{# rynz/search.html — a no-JavaScript search form that asks a search engine to look only at this site #}
+{% set host = site.url.split("://")[-1] %}
+<search>
+<form action="{{ config.search.engine }}" method="get" role="search">
+<input type="search" name="{{ config.search.param }}" placeholder="Search {{ host }}" aria-label="Search {{ host }}">
+{% if config.search.site_param %}
+<input type="hidden" name="{{ config.search.site_param }}" value="{{ host }}">
+{% endif %}
+<button type="submit">Search</button>
+</form>
+</search>

@@ -1,0 +1,20 @@
+/* TEAM */
+{% if site.author.name %}
+Author: {{ site.author.name }}
+{% endif %}
+{% if site.author.email %}
+Contact: {{ site.author.email }}
+{% endif %}
+Site: {{ site.url }}
+
+/* SITE */
+{% if site.updated %}
+Last update: {{ site.updated | iso }}
+{% endif %}
+Language: {{ site.language }}
+Standards: HTML, CSS — no JavaScript, no tracking
+Software: {{ site.generator }} (https://rynz.de)
+{% if extra %}
+
+{{ extra }}
+{% endif %}
