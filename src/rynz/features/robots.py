@@ -33,5 +33,8 @@ def register(api: PluginAPI) -> None:
         lists = agents()
         blocked = lists["training"] if mode == "search-only" else lists["training"] + lists["search"] \
             if mode == "block" else []
+        allowed = lists["search"] if mode == "search-only" else []
+        if mode == "allow" and site.config.robots.list_ai:
+            allowed = lists["training"] + lists["search"]
         yield OutputFile("robots.txt", ctx.templates.render("rynz/robots.txt", site=site, mode=mode, blocked=blocked,
-                                                            allowed=lists["search"] if mode == "search-only" else []))
+                                                            allowed=allowed))

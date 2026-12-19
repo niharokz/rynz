@@ -12,7 +12,7 @@ Every template gets exactly these names:
 |---|---|---|
 | `page` | Page | The current page; home and list pages get a virtual page with a title, description and URL |
 | `site` | Site | `title`, `name`, `url`, `description`, `language`, `author`, `logo`, `posts`, `pages`, `tags`, `data`, `version` |
-| `config` | mapping | The merged `rynz.yml` (`config.seo.og_image`) |
+| `config` | mapping | The merged `rynz.yml` (`config.seo.og_image`); a global, so partials and ejected templates have it too |
 | `content` | HTML | The page body |
 | `header`, `footer` | HTML | `content/_partials/header.md` and `footer.md` |
 | `menu`, `footer_menu` | list | `{title, url, current}` from `navigation` |
@@ -36,7 +36,7 @@ Every template gets exactly these names:
 | Partial | What it outputs |
 |---|---|
 | `rynz/head.html` | Everything in `<head>`: title, description, canonical, robots, theme colours, icons, Open Graph, Twitter, feeds, stylesheet, JSON-LD |
-| `rynz/meta.html` | The line under a title: dates, reading time, tags, a draft marker |
+| `rynz/meta.html` | One line under a title: dates (labels from `dates.updated_label` / `published_label`), reading time, tags, a draft marker |
 | `rynz/toc.html` | The table of contents in `<details>` |
 | `rynz/prevnext.html` | Older and newer posts |
 | `rynz/related.html` | Related posts |

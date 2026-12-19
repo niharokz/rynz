@@ -52,12 +52,13 @@ class Page:
     aliases: list[str] = field(default_factory=list)
     noindex: bool = False
     nofeed: bool = False
-    toc_mode: str = "auto"                 # true | false | auto
+    toc_mode: str = ""                     # true | false | auto; "" = content.toc
     pinned: bool = False
     series_name: str = ""
     data_file: str = ""
     stale_after: int | None = None
     head: str = ""
+    sort_by: str = "created"               # content.sort: which date orders and groups this page
     folder: str = ""                       # sub-folder inside content/, e.g. "note"
     extra: dict[str, Any] = field(default_factory=dict)
     # filled in by the build
@@ -85,8 +86,15 @@ class Page:
         return self.type == "post"
 
     @property
+    def sort_date(self) -> dt.date | None:
+        """The date lists sort and group by (content.sort), with the other date as fallback."""
+        if self.sort_by == "updated":
+            return self.updated or self.created
+        return self.created or self.updated
+
+    @property
     def year(self) -> int | None:
-        date = self.created or self.updated
+        date = self.sort_date
         return date.year if date else None
 
     def __repr__(self) -> str:

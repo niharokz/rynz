@@ -9,3 +9,4 @@ Ada's notes, also on the small web.
 => /log/third-post.gmi 2024-06-01 - A pinned post that stays at the top of the home page
 
 => https://example.blog/ Website
+=> https://example.blog/rss.xml RSS feed

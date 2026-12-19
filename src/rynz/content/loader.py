@@ -38,6 +38,13 @@ def to_list(value: Any) -> list[str]:
     return [str(v).strip() for v in value if str(v).strip()]
 
 
+def toc_mode(value: Any) -> str:
+    """Frontmatter or config toc value → "auto", "true" or "false"."""
+    if value == "auto":
+        return "auto"
+    return "true" if value else "false"
+
+
 def plain_summary(body: str, limit: int = 300) -> str:
     """First real paragraph of Markdown as plain text."""
     for block in re.split(r"\n\s*\n", body):
@@ -69,7 +76,7 @@ def parse(path: Path, content_dir: Path, cfg: Config) -> Page | None:
     kind = str(meta.get("type") or cfg.content.default_type)
     if kind not in ("post", "page"):
         raise ContentError(f"`type` must be post or page, got {kind!r}", path)
-    toc = meta.get("toc", "auto")
+    toc = meta.get("toc")
     summary = str(meta.get("summary") or plain_summary(body))
     return Page(
         source=path,
@@ -89,7 +96,7 @@ def parse(path: Path, content_dir: Path, cfg: Config) -> Page | None:
         aliases=to_list(meta.get("aliases")),
         noindex=bool(meta.get("noindex", False)),
         nofeed=bool(meta.get("nofeed", False)),
-        toc_mode="auto" if toc == "auto" else ("true" if toc else "false"),
+        toc_mode=toc_mode(toc) if "toc" in meta else "",
         pinned=bool(meta.get("pinned", False)),
         series_name=str(meta.get("series") or ""),
         data_file=str(meta.get("data") or ""),

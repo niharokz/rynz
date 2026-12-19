@@ -56,4 +56,4 @@ Local images get `width` and `height` from the file (PNG, JPEG, GIF, WebP, SVG),
 
 ## Headings
 
-`h2`–`h4` get an id and a `#` link inside them. With `toc: true` (or `auto` and four headings), the theme shows a table of contents in a `<details>`.
+`h2`–`h4` get an id and a `#` link inside them. The links are never added in `_partials/`, and on the home page (`_index.md`) only with `markdown.anchors_on_home: true`. With `toc: true` (or `auto` and four headings), the theme shows a table of contents in a `<details>`.

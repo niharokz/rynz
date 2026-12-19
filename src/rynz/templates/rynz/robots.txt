@@ -8,6 +8,7 @@ Disallow: /
 
 {% endif %}
 {% if allowed %}
+# AI crawlers: {{ "allowed" if mode == "allow" else "search and answer agents allowed" }}
 {% for agent in allowed %}
 User-agent: {{ agent }}
 {% endfor %}

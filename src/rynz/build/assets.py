@@ -28,8 +28,13 @@ def fingerprinted(name: str, data: bytes) -> str:
     return str(p.with_name(f"{p.stem}.{digest}{p.suffix}"))
 
 
-def collect(theme: Theme, static_dir: Path, fingerprint: bool) -> tuple[dict[str, OutputFile], dict[str, str]]:
-    """({output path: file}, manifest {logical name: output path}). Site static overrides theme static."""
+def collect(theme: Theme, static_dir: Path, fingerprint: bool, keep_original: bool = False,
+            exclude: list[str] | None = None) -> tuple[dict[str, OutputFile], dict[str, str]]:
+    """({output path: file}, manifest {logical name: output path}). Site static overrides theme static.
+
+    keep_original also writes each hashed CSS under its plain name; exclude lists paths never hashed.
+    """
+    skip = {str(p).lstrip("/") for p in exclude or []}
     files: dict[str, OutputFile] = {}
     bundled = set(theme.bundle)
     for rel, path in _walk(theme.static):
@@ -41,8 +46,8 @@ def collect(theme: Theme, static_dir: Path, fingerprint: bool) -> tuple[dict[str
         files[rel] = OutputFile(rel, source=path, kind="static")
     manifest: dict[str, str] = {}
     for rel in list(files):
-        if fingerprint and rel.endswith(".css"):
-            item = files.pop(rel)
+        if fingerprint and rel.endswith(".css") and rel not in skip:
+            item = files[rel] if keep_original else files.pop(rel)
             hashed = fingerprinted(rel, item.data())
             files[hashed] = OutputFile(hashed, content=item.content, source=item.source, kind="asset")
             manifest[rel] = hashed

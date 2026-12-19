@@ -1,9 +1,25 @@
-{# rynz/meta.html — the line under a title: date · reading time · tags (and a draft marker) #}
-{% set show = config.dates.show %}
+{#- rynz/meta.html — one line under a title: [draft] · date(s) · reading time · tags -#}
+{%- set show = config.dates.show -%}
+{%- set tags = page.tags | reject("in", config.tags.exclude) | list -%}
+{%- set has_created = show in ("created", "both") and page.created -%}
+{%- set has_updated = show in ("updated", "both") and page.last_updated -%}
+{%- if page.draft or has_created or has_updated or page.is_post or tags -%}
+{%- set ns = namespace(sep="") -%}
 <p><small>
-{% if page.draft %}<mark>draft</mark> · {% endif %}
-{% if show in ("created", "both") and page.created %}Published <time datetime="{{ page.created | iso }}">{{ page.created | date }}</time>{% if show == "both" %} · {% endif %}{% endif %}
-{% if show in ("updated", "both") and page.last_updated %}Updated <time datetime="{{ page.last_updated | iso }}">{{ page.last_updated | date }}</time>{% endif %}
-{% if page.is_post %} · {{ page.reading_time }} min read{% endif %}
-{% for tag in page.tags if tag not in config.tags.exclude %} · {% if config.tags.enabled %}<a href="{{ site.tag_url(tag) }}">#{{ tag }}</a>{% else %}#{{ tag }}{% endif %}{% endfor %}
+{%- if page.draft -%}
+<mark>draft</mark>{%- set ns.sep = " · " -%}
+{%- endif -%}
+{%- if has_created -%}
+{{ ns.sep }}{{ config.dates.published_label }} <time datetime="{{ page.created | iso }}">{{ page.created | date }}</time>{%- set ns.sep = " · " -%}
+{%- endif -%}
+{%- if has_updated -%}
+{{ ns.sep }}{{ config.dates.updated_label }} <time datetime="{{ page.last_updated | iso }}">{{ page.last_updated | date }}</time>{%- set ns.sep = " · " -%}
+{%- endif -%}
+{%- if page.is_post -%}
+{{ ns.sep }}{{ page.reading_time }} min read{%- set ns.sep = " · " -%}
+{%- endif -%}
+{%- for tag in tags -%}
+{{ ns.sep }}{% if config.tags.enabled %}<a href="{{ site.tag_url(tag) }}">#{{ tag }}</a>{% else %}#{{ tag }}{% endif %}{%- set ns.sep = " · " -%}
+{%- endfor -%}
 </small></p>
+{% endif -%}

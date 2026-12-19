@@ -10,7 +10,6 @@ import yaml
 from rynz import log
 from rynz.cli._common import root
 from rynz.config.migrate_v20 import plan
-from rynz.content.frontmatter import dump
 from rynz.errors import RynzError
 
 NAME = "migrate"
@@ -74,7 +73,7 @@ def run(args: argparse.Namespace) -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
         for rw in p.rewrites:
-            rw.path.write_text(dump(rw.meta, rw.body), encoding="utf-8")
+            rw.path.write_text(rw.text, encoding="utf-8")
         cache = folder / ".rynz-cache.json"
         if cache.exists():
             cache.unlink()

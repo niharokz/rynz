@@ -41,7 +41,7 @@ With `dates.source: git` (the default), `created` is the date of a file's first 
 | `draft` | Only built with `--drafts` and by `rynz serve` (marked "draft") |
 | `slug` | URL path instead of the file name |
 | `aliases` | Old URLs that redirect here |
-| `toc` | `true`, `false` or `auto` (shown with 4 or more headings) |
+| `toc` | `true`, `false` or `auto` (shown with 4 or more headings); the site default is `content.toc` (default `auto`) |
 | `pinned` | Show first on the home page |
 | `series` | Series name; posts in it get a list and their own order |
 | `summary` | Plain-text summary; default is the first paragraph |
@@ -53,6 +53,8 @@ With `dates.source: git` (the default), `created` is the date of a file's first 
 | `head` | Raw HTML added to `<head>` |
 
 Any other field is kept in `page.extra`.
+
+Lists (home, archive, tags) sort and group by the date `content.sort` names, so each post sits under the year of the date shown next to it.
 
 ## Data-driven pages
 

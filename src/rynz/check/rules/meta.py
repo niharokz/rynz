@@ -22,6 +22,8 @@ def title_length(facts: Any, ctx: Any) -> Iterator[Issue]:
     low, high = ctx.config.check.title_length
     if facts.noindex or facts.is_redirect or not facts.title:
         return
+    if facts.rel == "index.html" and facts.title == ctx.config.site.name:
+        return  # the home <title> is site.name by design
     n = len(facts.title)
     if not low <= n <= high:
         yield Issue("meta.title-length", f"title is {n} characters (want {low}–{high}): {facts.title!r}", facts.rel)

@@ -113,7 +113,9 @@ class Builder:
         for page in pages:
             api.emit("page_loaded", page, cfg)
 
-        static_files, manifest = assets.collect(theme, cfg.folder("static"), cfg.assets.fingerprint)
+        static_files, manifest = assets.collect(theme, cfg.folder("static"), cfg.assets.fingerprint,
+                                                cfg.build.fingerprint_keep_original,
+                                                list(cfg.build.fingerprint_exclude))
         renderer = Renderer(cfg, [cfg.folder("static"), theme.static], self._resolver(pages, cfg))
         for page in pages:
             self._render_markdown(page, renderer, api, cfg)
@@ -181,7 +183,8 @@ class Builder:
             page.html = api.pipe("markdown_rendered", result.html, page)
             page.headings = result.headings
             page.images = result.images
-            show = page.toc_mode == "true" or (page.toc_mode == "auto" and result.headings >= 4)
+            mode = page.toc_mode or loader.toc_mode(cfg.content.toc)
+            show = mode == "true" or (mode == "auto" and result.headings >= 4)
             page.toc = result.toc if show else ""
             page.words = word_count(page.body)
             page.reading_time = max(1, math.ceil(page.words / cfg.content.reading_speed))
@@ -196,6 +199,8 @@ class Builder:
 
     def _site(self, cfg: Config, pages: list[Page], hidden: list[Page], renderer: Renderer) -> Site:
         exclude = set(cfg.tags.exclude)
+        for page in pages:
+            page.sort_by = cfg.content.sort
         posts = collections.sort_posts([p for p in pages if p.is_post], cfg.content.sort)
         collections.link_neighbours(posts)
         collections.link_series(posts)
@@ -215,7 +220,8 @@ class Builder:
                     image=str(meta.get("image") or ""), meta=meta, body=body)
         home.output, home.url, home.permalink = "index.html", "/", cfg.site.url + "/"
         if body:
-            home.html = renderer.render(body, home.source).html
+            on_home = bool(cfg.markdown.anchors and cfg.markdown.anchors_on_home)
+            home.html = renderer.render(body, home.source, anchors=on_home).html
         site.home = home
         if self.errors:
             raise BuildError(self.errors)
@@ -223,7 +229,7 @@ class Builder:
 
     def _partial(self, cfg: Config, renderer: Renderer, name: str) -> str:
         path, text = loader.read_partial(cfg, name)
-        return renderer.render(text, path).html if text else ""
+        return renderer.render(text, path, anchors=False).html if text else ""
 
     def _globals(self, api: PluginAPI, cfg: Config, manifest: dict[str, str], renderer: Renderer,
                  site: Site) -> dict[str, Any]:
@@ -238,7 +244,7 @@ class Builder:
             from markupsafe import Markup
 
             path, text = loader.read_partial(cfg, name)
-            return Markup(renderer.render(text, path).html if text else "")
+            return Markup(renderer.render(text, path, anchors=False).html if text else "")
 
         def has_asset(name: str) -> bool:
             return name.lstrip("/") in manifest
@@ -278,10 +284,10 @@ def build(root: Path | str = ".", **options: Any) -> BuildResult:
     return Builder(root, **options).build()
 
 
-def report(result: BuildResult) -> None:
+def report(result: BuildResult, show_overlaps: bool = True) -> None:
     site = result.site
     log.ok(f"built {len(site.pages) + 1} pages ({len(site.posts)} posts), {len(result.files)} files "
            f"→ {result.out.name}/ in {result.seconds:.2f}s")
     static = site.config.paths.static
-    for path in result.overlaps:
+    for path in result.overlaps if show_overlaps else []:
         log.info(f"  {static}/{path} is replaced by the generated {path} (delete the static copy)")

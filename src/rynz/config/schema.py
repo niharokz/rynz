@@ -72,12 +72,16 @@ SCHEMA: Section = {
         "drafts": _k(False, "Build drafts (draft: true) by default."),
         "reading_speed": _k(200, "Words per minute for reading time."),
         "related": _k(3, "How many related posts each post gets (0 turns it off)."),
+        "toc": _k("auto", "Default table of contents: auto (4+ headings), true or false; a page's toc: wins.",
+                  types=(str, bool), choices=("auto", True, False)),
     },
     "dates": {
         "source": _k("git", "Where created/updated come from; frontmatter always wins.",
                      choices=("git", "frontmatter", "file")),
         "show": _k("updated", "Which date the theme shows.", choices=("updated", "created", "both")),
         "format": _k("%d %b %Y", "strftime format of the `date` filter."),
+        "updated_label": _k("Updated", "Label before the updated date in rynz/meta.html."),
+        "published_label": _k("Published", "Label before the created date in rynz/meta.html."),
     },
     "home": {
         "limit": _k(12, "Posts listed on the home page."),
@@ -90,7 +94,8 @@ SCHEMA: Section = {
     },
     "markdown": {
         "highlight": _k(True, "Class-free syntax highlighting of fenced code."),
-        "anchors": _k(True, "Add a # link inside h2–h4 headings."),
+        "anchors": _k(True, "Add a # link inside h2–h4 headings (never in _partials/)."),
+        "anchors_on_home": _k(False, "Also add heading # links on the home page (_index.md)."),
         "callouts": _k(True, "Turn > [!NOTE] blockquotes into <aside> callouts."),
         "figures": _k(True, "Turn an image with a title into <figure> with a caption."),
         "rewrite_links": _k(True, "Rewrite .md/.html and absolute self-links to site URLs."),
@@ -150,6 +155,7 @@ SCHEMA: Section = {
         "ai": _k("allow", "AI crawlers: allow, search-only (block training) or block.",
                  choices=("allow", "search-only", "block")),
         "extra": _k("", "Extra lines appended to robots.txt."),
+        "list_ai": _k(False, "With ai: allow, also name every known AI crawler with Allow: /."),
     },
     "llms": {
         "enabled": _k(False, "Write /llms.txt (and /llms-full.txt)."),
@@ -200,6 +206,11 @@ SCHEMA: Section = {
     },
     "assets": {
         "fingerprint": _k(True, "Hash CSS file names (nss.3f2a1c.css) for long caching; use asset() in templates."),
+    },
+    "build": {
+        "fingerprint_keep_original": _k(False, "Also write each fingerprinted CSS file under its plain name "
+                                               "(for other sites that link it); pages still use the hashed one."),
+        "fingerprint_exclude": _k([], "Static paths that are never fingerprinted, e.g. [nss.css]."),
     },
     "images": {
         "responsive": _k(True, "Make WebP sizes and <picture> for local images (needs rynz[images])."),

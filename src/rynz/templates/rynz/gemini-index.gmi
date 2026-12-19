@@ -5,7 +5,9 @@
 => /{{ log }}/{{ post.slug }}.gmi {{ post.last_updated | iso }} - {{ post.title }}
 {% endfor %}
 
+{% if ("=> " ~ site.url) not in header %}
 => {{ site.url }}/ Website
+{% endif %}
 {% if config.feeds.rss.enabled %}
 => {{ site.url }}/{{ config.feeds.rss.output }} RSS feed
 {% endif %}

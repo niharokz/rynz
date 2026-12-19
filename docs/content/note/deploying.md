@@ -10,6 +10,8 @@ rynz init-ci cloudflare    # GitLab CI that deploys to Cloudflare Pages with wra
 rynz init-ci rsync         # deploy.sh user@host:/path
 ```
 
+The GitLab `indexnow` job reuses the `pages` job's `public/` artifact and only runs `rynz ping`, without rebuilding.
+
 Each one clones the full git history (for dates), installs `rynz[images]`, runs `rynz build --check` and deploys `public/`.
 
 ## hosting.target

@@ -1,4 +1,4 @@
-# robots.txt for https://example.blog — written by rynz 2.1.0
+# robots.txt for https://example.blog — written by rynz 2.1.1
 # AI crawlers: search-only
 User-agent: GPTBot
 User-agent: ClaudeBot
@@ -11,6 +11,7 @@ User-agent: Bytespider
 User-agent: cohere-ai
 Disallow: /
 
+# AI crawlers: search and answer agents allowed
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: Claude-SearchBot
@@ -22,3 +23,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://example.blog/sitemap.xml

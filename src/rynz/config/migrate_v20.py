@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from rynz.content.frontmatter import split
+from rynz.config.migrate_text import edit_frontmatter, gemini_header
 
 V1_KEYS = {"desc": "description", "mail": "email", "home_path": "paths.output", "content_path": "paths.content",
            "resource_path": "paths.static", "home_md": "partials.home", "header_md": "partials.header",
@@ -34,8 +34,7 @@ class Move:
 @dataclass
 class Rewrite:
     path: Path
-    meta: dict[str, Any]
-    body: str
+    text: str                 # the whole new file, frontmatter edited line by line
     changes: list[str]
 
 
@@ -165,9 +164,15 @@ def plan(root: Path) -> Plan:
     # content and dates
     _set(cfg, "content.urls", raw.get("urls", "flat"))
     _set(cfg, "content.sort", "updated")
+    _set(cfg, "content.toc", False)
+    p.notes.append("content.toc: false — 2.0 showed a table of contents only with toc: true; remove it to get "
+                   "2.1's automatic TOC on pages with 4+ headings")
     if raw.get("reading_speed"):
         _set(cfg, "content.reading_speed", raw["reading_speed"])
     _set(cfg, "dates.show", "updated")
+    _set(cfg, "dates.format", "%Y-%m-%d")
+    p.notes.append("dates.format: \"%Y-%m-%d\" — 2.0's date filter default; a template's date(\"…\") still "
+                   "overrides it")
 
     # navigation
     if raw.get("menu"):
@@ -245,11 +250,18 @@ def plan(root: Path) -> Plan:
     if (root / "gem.py").is_file() or _flag(raw, "gemini").get("enabled"):
         _set(cfg, "gemini.enabled", True)
         header = content_dir / "_partials" / "gemini-header.gmi"
+        from_gem = gemini_header(root / "gem.py") if (root / "gem.py").is_file() else None
         if not header.exists():
-            p.new_files[header] = f"# {raw.get('site-title') or raw.get('title', '')}\n\n{raw.get('description', '')}\n"
+            p.new_files[header] = from_gem or \
+                f"# {raw.get('site-title') or raw.get('title', '')}\n\n{raw.get('description', '')}\n"
         if (root / "gem.py").is_file():
             p.leftovers.append("gem.py")
-            p.notes.append("gem.py → gemini: enabled (posts only); edit content/_partials/gemini-header.gmi")
+            if from_gem:
+                p.notes.append("gem.py → gemini: enabled (posts only); its header text is now "
+                               "content/_partials/gemini-header.gmi")
+            else:
+                p.notes.append("gem.py → gemini: enabled (posts only); could not read its header — copy your "
+                               "intro and links from gem.py into content/_partials/gemini-header.gmi")
     key_files = [f for f in static_dir.glob("*.txt") if re.fullmatch(r"[0-9a-fA-F-]{8,128}", f.stem)
                  and f.read_text(encoding="utf-8", errors="ignore").strip() == f.stem]
     if key_files or (root / "ci" / "indexnow.py").is_file():
@@ -297,35 +309,10 @@ def plan(root: Path) -> Plan:
         rel_parts = path.relative_to(content_dir).parts
         if path.resolve() in moved or any(part.startswith(("_", ".")) for part in rel_parts):
             continue
-        meta, body = split(path.read_text(encoding="utf-8"), path)
-        if meta is None:
-            continue
-        new = dict(meta)
-        changes = []
-        if "subtitle" in new:
-            sub = new.pop("subtitle")
-            if not new.get("description"):
-                new["description"] = sub
-            changes.append("subtitle → description")
-        if "date" in new and "updated" not in new:
-            new["updated"] = new.pop("date")
-            changes.append("date → updated")
-        raw_tags = new.get("tags")
-        tag_list = [t.strip() for t in raw_tags.split(",")] if isinstance(raw_tags, str) else list(raw_tags or [])
-        is_post = posts_tag is None or posts_tag in tag_list
-        if posts_tag and posts_tag in tag_list:
-            new["tags"] = [t for t in tag_list if t != posts_tag]
-            changes.append(f"tag {posts_tag} removed")
-        if is_post and new.get("type") != "post":
-            new["type"] = "post"
-            changes.append("type: post")
-        if "showInHome" in new:
-            new.pop("showInHome")
-            changes.append("showInHome removed")
+        original = path.read_text(encoding="utf-8")
+        new_text, changes = edit_frontmatter(original, posts_tag)
         if changes:
-            ordered: dict[str, Any] = {k: new[k] for k in ("title", "description", "type") if k in new}
-            ordered.update({k: v for k, v in new.items() if k not in ordered})
-            p.rewrites.append(Rewrite(path, ordered, body, changes))
+            p.rewrites.append(Rewrite(path, new_text, changes))
 
     p.config = cfg
     if templates_dir.is_dir():

@@ -18,6 +18,8 @@ robots:
 - `search-only`: search and answer agents (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot) are allowed; training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended, Meta-ExternalAgent, Amazonbot, Bytespider, cohere-ai) are blocked.
 - `block`: all of them are blocked.
 
+With `robots.list_ai: true` and `ai: allow`, every known crawler is also named with `Allow: /`. With the sitemap on, `robots.txt` ends with its `Sitemap:` line; `robots.extra` adds your own lines.
+
 The lists live in a data file inside rynz, so they are updated without code changes.
 
 ## llms.txt

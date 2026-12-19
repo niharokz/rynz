@@ -16,7 +16,7 @@ rynz build --check         # build, then check
 | `links.internal` | error | links to pages or files that don't exist |
 | `links.anchor` | error | `#id` that isn't on the target page |
 | `meta.title-missing` | error | pages without `<title>` |
-| `meta.title-length` | warning | titles outside `check.title_length` (30–60) |
+| `meta.title-length` | warning | titles outside `check.title_length` (30–60); the home page is skipped when its title is `site.name` |
 | `meta.description-missing` / `-length` | warning | descriptions missing or outside 120–160 |
 | `meta.duplicates` | warning | the same title or description on several pages |
 | `markup.forbidden` | error | `class`, `style` or executable `<script>` (`check.forbid`) |

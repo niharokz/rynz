@@ -45,6 +45,7 @@ Generated from rynz's config schema. Only `site.title` and `site.url` are requir
 | `content.drafts` | `false` | Build drafts (draft: true) by default. |
 | `content.reading_speed` | `200` | Words per minute for reading time. |
 | `content.related` | `3` | How many related posts each post gets (0 turns it off). |
+| `content.toc` | `"auto"` | Default table of contents: auto (4+ headings), true or false; a page's toc: wins. Allowed: auto, True, False. |
 
 ## dates
 
@@ -53,6 +54,8 @@ Generated from rynz's config schema. Only `site.title` and `site.url` are requir
 | `dates.source` | `"git"` | Where created/updated come from; frontmatter always wins. Allowed: git, frontmatter, file. |
 | `dates.show` | `"updated"` | Which date the theme shows. Allowed: updated, created, both. |
 | `dates.format` | `"%d %b %Y"` | strftime format of the `date` filter. |
+| `dates.updated_label` | `"Updated"` | Label before the updated date in rynz/meta.html. |
+| `dates.published_label` | `"Published"` | Label before the created date in rynz/meta.html. |
 
 ## home
 
@@ -74,7 +77,8 @@ Generated from rynz's config schema. Only `site.title` and `site.url` are requir
 | Key | Default | What it does |
 |---|---|---|
 | `markdown.highlight` | `true` | Class-free syntax highlighting of fenced code. |
-| `markdown.anchors` | `true` | Add a # link inside h2–h4 headings. |
+| `markdown.anchors` | `true` | Add a # link inside h2–h4 headings (never in _partials/). |
+| `markdown.anchors_on_home` | `false` | Also add heading # links on the home page (_index.md). |
 | `markdown.callouts` | `true` | Turn &gt; [!NOTE] blockquotes into &lt;aside&gt; callouts. |
 | `markdown.figures` | `true` | Turn an image with a title into &lt;figure&gt; with a caption. |
 | `markdown.rewrite_links` | `true` | Rewrite .md/.html and absolute self-links to site URLs. |
@@ -142,6 +146,7 @@ Generated from rynz's config schema. Only `site.title` and `site.url` are requir
 | `robots.enabled` | `true` | Write robots.txt. |
 | `robots.ai` | `"allow"` | AI crawlers: allow, search-only (block training) or block. Allowed: allow, search-only, block. |
 | `robots.extra` | `""` | Extra lines appended to robots.txt. |
+| `robots.list_ai` | `false` | With ai: allow, also name every known AI crawler with Allow: /. |
 
 ## llms
 
@@ -221,6 +226,13 @@ Generated from rynz's config schema. Only `site.title` and `site.url` are requir
 | Key | Default | What it does |
 |---|---|---|
 | `assets.fingerprint` | `true` | Hash CSS file names (nss.3f2a1c.css) for long caching; use asset() in templates. |
+
+## build
+
+| Key | Default | What it does |
+|---|---|---|
+| `build.fingerprint_keep_original` | `false` | Also write each fingerprinted CSS file under its plain name (for other sites that link it); pages still use the hashed one. |
+| `build.fingerprint_exclude` | `[]` | Static paths that are never fingerprinted, e.g. [nss.css]. |
 
 ## images
 

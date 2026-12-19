@@ -128,7 +128,7 @@ sudo systemctl restart sshd
 | `draft` | Only built with `--drafts` and by `rynz serve` |
 | `slug` | URL, if not the file name |
 | `aliases` | Old URLs that should redirect here |
-| `toc` | `true`, `false` or `auto` (on with 4+ headings) |
+| `toc` | `true`, `false` or `auto` (on with 4+ headings); the site default is `content.toc` |
 | `pinned`, `series`, `summary`, `image`, `noindex`, `nofeed`, `template`, `data`, `stale_after`, `head` | See the [content docs](https://rynz.de/content) |
 
 ## Configuration
@@ -201,6 +201,8 @@ Every template gets the same context:
 | `list` | On list pages: `kind`, `title`, `description`, `items`, `groups` (by year) |
 | `feeds` | Feed links for `<head>` |
 
+`config` (the merged `rynz.yml`) is a global, so it is also there in partials and ejected templates.
+
 Lookup order: the page's `template:` → your `templates/` → the theme → rynz's built-in partials (`rynz/head.html`, `rynz/meta.html`, `rynz/toc.html`, `rynz/prevnext.html`, `rynz/related.html`, `rynz/series.html`, `rynz/tags.html`, `rynz/search.html`). To change one, run `rynz theme eject post.html` and edit the copy.
 
 The default theme, **nss**, uses [nss](https://gitlab.com/niharokz/nss), a classless stylesheet that recognises page structures from plain HTML. Set `theme_options: { accent: "#c2410c" }` to recolour it, or put your own `nss.css` in `static/` to replace it.
@@ -244,7 +246,7 @@ rynz migrate              # do it (needs a clean git tree)
 rynz build --check
 ```
 
-`migrate` converts `config.yml` to `rynz.yml`, moves the home/header/footer partials, updates frontmatter (`subtitle` → `description`, `date` → `updated`, the posts tag → `type: post`), turns `llms.py`, IndexNow and `gem.py` scripts into config switches, and lists the files you no longer need. Nothing is deleted for you.
+`migrate` converts `config.yml` to `rynz.yml`, moves the home/header/footer partials, and updates frontmatter line by line (`subtitle` → `description`, `date` → `updated`, the posts tag → `type: post`; quotes and order untouched). It turns `llms.py`, IndexNow and `gem.py` (its header text included) into config switches, keeps 2.0's behaviour with `content.toc: false` and `dates.format: "%Y-%m-%d"`, and lists the files you no longer need. Nothing is deleted for you.
 
 ## Development
 

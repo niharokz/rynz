@@ -58,6 +58,7 @@ class Templates:
             "cdata": lambda h: Markup(str(h).replace("]]>", "]]]]><![CDATA[>")),
             **extra_filters,
         })
+        self.env.globals["config"] = cfg  # every template, ejected or built-in, can read the site config
         self.env.globals.update(extra_globals)
 
     def exists(self, name: str) -> bool:

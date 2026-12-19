@@ -2,6 +2,32 @@
 
 All notable changes to rynz. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-19
+
+Bug fixes and `rynz migrate` gaps found while moving nih.ar to 2.1. Existing 2.1.0 sites only change where noted.
+
+### Fixed
+- `robots.txt` now has its `Sitemap:` line and `robots.extra` text, and the Gemini index its RSS link: `config` is a global in every template (built-in, theme and ejected), so no generator can leave it out.
+- Archive and tag pages group posts by the same date they are sorted by and show (`content.sort`), via the new `Page.sort_date`; posts inside a year are newest first.
+- `rynz/meta.html` renders as one line with single spaces around each `·`.
+- Heading `#` links are never added inside `_partials/`, nor on the home page (`_index.md`) unless `markdown.anchors_on_home: true`; headings keep their `id`.
+- `meta.title-length` no longer flags the home page when its title is `site.name`.
+- `rynz build --check` prints each static/generated overlap once (from the checks).
+- CI: the publish jobs stop at the real error when the PyPI token exchange fails.
+
+### Added
+- `content.toc` (`auto` | `true` | `false`, default `auto`): the site-wide table-of-contents default; a page's `toc:` still wins.
+- `dates.updated_label` and `dates.published_label` for the meta line.
+- `build.fingerprint_keep_original` (also write `nss.css` next to `nss.<hash>.css`, for sites that link it) and `build.fingerprint_exclude`.
+- `robots.list_ai`: with `ai: allow`, name every known AI crawler with `Allow: /`.
+
+### Changed
+- `rynz migrate`:
+  - edits frontmatter line by line (renames `subtitle`/`date` in place, drops the posts tag in the list's own style, inserts `type: post` after `description`), so diffs show only real changes and keep quotes and order
+  - reads `gem.py` as text (never runs it) and writes its title, intro and links to `content/_partials/gemini-header.gmi`
+  - writes `content.toc: false` and `dates.format: "%Y-%m-%d"` to keep 2.0 behaviour, with a note for each
+- `rynz init-ci gitlab`: the `indexnow` job uses the `pages` artifact and runs `rynz ping` without rebuilding; templates pin `rynz>=2.1.1,<2.2`.
+
 ## [2.1.0] - 2026-12-19
 
 A fresh build of rynz: new package layout, new config, new theme, a rules engine and every site script built in. A 2.0 site upgrades with one command, `rynz migrate`.

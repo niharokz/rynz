@@ -8,13 +8,16 @@ from collections import Counter
 from rynz.content.page import Page, Series
 
 
-def sort_posts(posts: list[Page], by: str) -> list[Page]:
-    """Newest first by created (or updated), then title."""
-    def key(page: Page) -> tuple[dt.date, str]:
-        date = (page.updated or page.created) if by == "updated" else (page.created or page.updated)
-        return (date or dt.date.min, page.title.lower())
+def newest_first(pages: list[Page]) -> list[Page]:
+    """Newest sort_date first, then title."""
+    return sorted(pages, key=lambda p: (p.sort_date or dt.date.min, p.title.lower()), reverse=True)
 
-    return sorted(posts, key=key, reverse=True)
+
+def sort_posts(posts: list[Page], by: str) -> list[Page]:
+    """Newest first by content.sort (created or updated), then title."""
+    for post in posts:
+        post.sort_by = by
+    return newest_first(posts)
 
 
 def link_neighbours(posts: list[Page]) -> None:
@@ -59,7 +62,7 @@ def by_year(posts: list[Page]) -> list[tuple[int, list[Page]]]:
     groups: dict[int, list[Page]] = {}
     for post in posts:
         groups.setdefault(post.year or 0, []).append(post)
-    return sorted(groups.items(), key=lambda g: g[0], reverse=True)
+    return [(year, newest_first(items)) for year, items in sorted(groups.items(), key=lambda g: g[0], reverse=True)]
 
 
 def home_posts(posts: list[Page], limit: int, pinned_first: bool) -> list[Page]:

@@ -13,7 +13,7 @@ build:
   stage: build
   image: python:3.13
   script:
-    - pip install --quiet "rynz[images]>=2.1,<2.2"
+    - pip install --quiet "rynz[images]>=2.1.1,<2.2"
     - rynz build --check
   artifacts:
     paths:

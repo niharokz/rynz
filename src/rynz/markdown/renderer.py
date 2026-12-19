@@ -33,7 +33,8 @@ class Renderer:
         self.static_dirs = static_dirs
         self.resolve = resolve
 
-    def render(self, text: str, source: Path | None = None) -> Rendered:
+    def render(self, text: str, source: Path | None = None, anchors: bool | None = None) -> Rendered:
+        """anchors: None = markdown.anchors; False for partials; markdown.anchors_on_home for _index.md."""
         md = self.cfg["markdown"]
         result = markdown2.markdown(text, extras=self.extras)
         out = str(result)
@@ -46,7 +47,7 @@ class Renderer:
             out = blocks.callouts(out)
         if md["figures"]:
             out = blocks.figures(out)
-        if md["anchors"]:
+        if md["anchors"] if anchors is None else anchors:
             out = blocks.anchors(out)
         out, seen = images.process(out, self.static_dirs, source.parent if source else None)
         ext = md["external_links"]

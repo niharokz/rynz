@@ -33,6 +33,7 @@ src/rynz/
     validate.py                type/choice/unknown-key checks, then cross-key rules (url, indexnow key…)
     explain.py                 `config --explain`, Markdown reference for the docs
     migrate_v20.py             plan(): read a 2.0 site, return a Plan (config, moves, rewrites, leftovers)
+    migrate_text.py            line-by-line frontmatter edits; gem.py header read with ast (never run)
   content/
     frontmatter.py             split() and dump() (safe_dump)
     page.py                    Page and Series dataclasses, slugify
@@ -126,19 +127,20 @@ Adding a setting = adding a `Key` to the schema. It is then validated, has a def
 
 - Every `*.md` under `content/` is a note unless a path part starts with `_` or `.`. `type: post` makes it a post; `content.default_type` decides the rest.
 - URL = `content.permalink` (default `{slug}`) through `output_for()` with `content.urls`; the folder never matters unless the pattern uses `{folder}`. `404` always writes `404.html`.
+- Lists sort and group by `Page.sort_date` (`content.sort`: created or updated, the other as fallback); `Page.year` uses it too, so years match the dates shown.
 - Dates (`dates.source: git`): one `git log --format=%x00%cs --name-only --no-renames -- content/` → first and last commit per file, cached by HEAD in `.rynz/dates.json`. Untracked or modified files use their mtime for `updated`. Frontmatter always wins. A shallow clone prints a warning.
 
 ## 6. Markdown
 
-`Renderer.render()` runs markdown2 with the configured extras plus `highlightjs-lang` (so markdown2 never calls Pygments and keeps the language), then, in order: code highlighting → strip class/style → footnotes → callouts → figures → anchors → images → links. Each post-processor skips `<pre>` blocks via `outside_pre()`, so code samples are never rewritten.
+`Renderer.render()` runs markdown2 with the configured extras plus `highlightjs-lang` (so markdown2 never calls Pygments and keeps the language), then, in order: code highlighting → strip class/style → footnotes → callouts → figures → anchors → images → links. Each post-processor skips `<pre>` blocks via `outside_pre()`, so code samples are never rewritten. `render(…, anchors=)` lets the pipeline turn heading links off for `_partials/` and (unless `markdown.anchors_on_home`) for `_index.md`.
 
 The highlighter (`highlight.py`) compiles each language's ordered regex rules into one pattern; identifiers are classed as keyword, constant, builtin, or function (after `def`/`func`, or before `(`). Kinds map to `<b> <i> <samp> <var> <strong> <em>`; diffs use `<ins>/<del>`.
 
 ## 7. Templates and themes
 
-`render/env.py` loads templates from: site `templates/` → theme `templates/` → `src/rynz/templates/`. Filters and globals come from rynz plus every plugin's `@filter` / `@template_global` (the seo and structured_data features add `page_title`, `social_image`, `structured_data`). Every page template gets the context in `render/context.py`; list pages get a `ListView`.
+`render/env.py` loads templates from: site `templates/` → theme `templates/` → `src/rynz/templates/`. The merged config is a Jinja global (`config`), so every template has it even when a generator passes only a few names. Filters and globals come from rynz plus every plugin's `@filter` / `@template_global` (the seo and structured_data features add `page_title`, `social_image`, `structured_data`). Every page template gets the context in `render/context.py`; list pages get a `ListView`.
 
-A theme is a folder with `theme.yml` (`stylesheet`, `bundle`, `options`), `templates/` and `static/`. `bundle` files are joined into `stylesheet` (nss: `nss.css` + `rynz.css`), fingerprinted, and linked with `asset()`. A site's own `static/nss.css` replaces the theme's.
+A theme is a folder with `theme.yml` (`stylesheet`, `bundle`, `options`), `templates/` and `static/`. `bundle` files are joined into `stylesheet` (nss: `nss.css` + `rynz.css`), fingerprinted, and linked with `asset()`. A site's own `static/nss.css` replaces the theme's. `build.fingerprint_keep_original` also writes the plain name; `build.fingerprint_exclude` skips hashing.
 
 ## 8. Features
 

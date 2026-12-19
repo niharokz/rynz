@@ -19,6 +19,16 @@ theme_options:
 
 `rynz theme show` lists every option and its value.
 
+## Fingerprinting
+
+Stylesheets are served as `nss.<hash>.css` and linked through `asset()`. If other sites link your plain `nss.css`, keep it too:
+
+```yaml
+build:
+  fingerprint_keep_original: true   # write nss.css as well as nss.<hash>.css
+  fingerprint_exclude: [print.css]  # never hash these
+```
+
 ## Your own stylesheet
 
 Put `nss.css` in `static/` to replace the theme's stylesheet completely, or add a second stylesheet with an ejected `base.html`.

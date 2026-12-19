@@ -83,3 +83,6 @@ check_untyped_defs = true
 module = ["markdown2", "PIL", "PIL.*", "numpy", "numpy.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/unit/test_fixes_211.py" = ["E501"]  # embeds a real gem.py with long lines

@@ -40,7 +40,7 @@ def run(args: argparse.Namespace) -> int:
         cfg = load(folder)
         shutil.rmtree(cfg.root / CACHE_DIR, ignore_errors=True)
     result = Builder(folder, drafts=args.drafts, incremental=args.incremental, out=args.out).build()
-    report(result)
+    report(result, show_overlaps=not args.check)  # with --check, the static.overlap rule reports them
     if args.check:
         from rynz.check.engine import print_report, run_checks
 
